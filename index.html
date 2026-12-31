@@ -60,14 +60,14 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 </style></head><body><div class="wrap">
 
 <header>
-<small>The Police App · 11 states + DC · federal rights everywhere</small>
+<small>The Police App · 17 states + DC · federal rights everywhere</small>
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
-<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Virginia, Pennsylvania, Delaware, North Carolina, West Virginia, New Jersey, New York, Texas and Florida. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
+<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, California, Delaware, Florida, Georgia, Illinois, Massachusetts, Michigan, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Texas, Virginia and West Virginia. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
 <div id="checked" style="font-size:13px;line-height:1.4;background:#26301F;color:#fff;border-radius:8px;padding:8px 10px;margin:8px 0">✅ We're constantly checking and updating these laws. Last checked: <b>December 31, 2026</b>. Every state gets a full re-check every 2 weeks.</div>
 <button class="btn" id="newsbtn" style="width:100%;margin:4px 0 8px">🆕 Laws that changed in your area (last 60 days)</button>
 <div id="loc">Finding your location…</div>
-<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="VA">Virginia</option><option value="PA">Pennsylvania</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="TX">Texas</option><option value="WV">West Virginia</option><option value="US">Another state (federal rights)</option></select></div>
+<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="CA">California</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="IL">Illinois</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="TX">Texas</option><option value="VA">Virginia</option><option value="WV">West Virginia</option><option value="US">Another state (federal rights)</option></select></div>
 </header>
 
 <button class="mic" id="mic">🎙️ Police are here</button>
@@ -247,6 +247,9 @@ complain();
 
 var LASTCHECK='2026-12-31';
 var NEWS={
+CA:[{d:'2026-11-17',sec:'walk',k:'court',t:"A federal court blocked California's officer mask ban and ID-display law from being enforced against FEDERAL officers. They still apply to local police, and a new law extends the mask ban to state officers like CHP.",c:"U.S. v. California (E.D. Cal. Nov. 17, 2026); SB 1004 (2026)",u:""}],
+MA:[{d:'2026-11-30',sec:'car',k:'court',t:"An appeals court added another reason police can order you out of the car: when the car is lawfully being towed. (From a law-firm summary; not yet checked against the opinion.)",c:"Commonwealth v. Young (Mass. App. Ct. Nov. 30, 2026)",u:""}],
+IL:[{d:'2026-12-31',sec:'building',k:'new',t:"Starting Jan 1, 2027: it's illegal to record or livestream someone you know is a crime victim or witness inside an Illinois courthouse without permission from them, the judge or courthouse security.",c:"Ill. SB 4038 (2026)",u:"https://ilga.gov/Legislation/PublicActs/View/104-0750"}],
 NY:[{d:'2026-11-23',sec:'car',k:'court',t:"New York's highest court ruled that the smell of cannabis, or a legal amount of it, can't be the only reason to search you or your car. Burnt-cannabis smell can still count in an impaired-driving case.",c:"People v. Martin (N.Y. Ct. App. Nov. 23, 2026)",u:""}],
 NC:[{d:'2026-12-18',sec:'walk',k:'pending',t:"NOT LAW YET: the legislature passed a 25-foot buffer bill (HB 308, the HALO Act). The Governor has until about Jan 18, 2027 to act. If it becomes law, it takes effect March 1, 2027.",c:"N.C. House Bill 308 (2026)",u:"https://www.ncleg.gov/BillLookUp/2025/H308"}],
 TX:[{d:'2026-11-09',sec:'walk',k:'pending',t:"NOT LAW YET: bills to make it a crime to stay within 25 feet of police after a warning were filed for the session that starts Jan 12, 2027.",c:"Tex. SB 164 / HB 1059 (2027 session)",u:"https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB164"}]
@@ -846,6 +849,216 @@ R:{"Cannabis smell":"Texas courts say the smell of marijuana alone can justify a
 "Detained or arrested":"Don't resist or run, even if the arrest is unlawful. Ask for a lawyer and stop talking.",
 "Told to leave a building":"Staying after you're told to leave is trespass in Texas. Leave and complain later."}};
 NAME2AB["Texas"]="TX";
+/* ---------- CALIFORNIA ---------- */
+U.ca=function(code,s){return 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode='+code+'&sectionNum='+s};
+STATES.CA={name:"California",abbr:"CA",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't physically resist, even if you think the arrest is wrong. Resisting or obstructing is up to 1 year; using force or threats can be a felony up to 3 years. Fight it in court.","Cal. Penal Code §§148, 69, 834a",U.ca('PEN','834a')],
+["Under 18: before police can question a child in custody, the child must talk to a lawyer. This can't be waived. Police can't use threats, lies or manipulation on anyone under 18.","Cal. Welf. & Inst. Code §§625.6, 625.7",U.ca('WIC','625.6')],
+["Chokeholds and carotid holds are banned. Officers must step in when another officer uses clearly excessive force.","Cal. Gov. Code §§7286, 7286.5",U.ca('GOV','7286.5')],
+["Write down the reason the officer gave for the stop. California requires them to say it.","Cal. Veh. Code §2806.5",U.ca('VEH','2806.5')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department. You can also go to the state Attorney General after the local agency and county DA: https://oag.ca.gov/police-complaints",{"Los Angeles":"LAPD: Police Commission Inspector General, (213) 893-6400, oigcomplaint@lapd.online. LAPD hotline 1-800-339-6868","San Diego":"San Diego Commission on Police Practices: 619-533-5304, commissiononpolicepractices@sandiego.gov","Santa Clara":"San José Independent Police Auditor: (408) 794-6226, IPA@sanjoseca.gov","San Francisco":"SF Department of Police Accountability: 415-241-7711, sfdpa@sfgov.org","Alameda":"Oakland Community Police Review Agency: (510) 238-3159, cpra@oaklandca.gov"},cty,"CHP complaints: https://www.chp.ca.gov/commend-or-complain/ or 1-800-835-5247<br>ACLU NorCal: (415) 621-2488, https://www.aclunc.org/our-work/get-help<br>ACLU SoCal: (213) 977-5253<br>ACLU San Diego: 619-501-2686");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the officer must do",[["The officer must tell you why you were stopped BEFORE asking you questions, except in a real emergency.","Cal. Veh. Code §2806.5",U.ca('VEH','2806.5')]]],
+["What the driver must do",[["Show your physical license (police don't accept the phone version yet) and registration. Insurance proof can be on your phone, and the officer may only look at that.","Cal. Veh. Code §§12951, 4462, 16028",U.ca('VEH','16028')],FEDSEC.out]],
+["Passengers",[["No California law makes a passenger give a name. Giving a false name once detained is a crime.","Cal. Penal Code §148.9",U.ca('PEN','148.9')]]],
+["Searches",[FEDSEC.noconsent,["Legal cannabis can't be the reason to detain or search you, and odor alone generally isn't enough. Odor plus signs of illegal use (like smoking while driving) can be.","Cal. Health & Safety Code §11362.1(c); People v. Johnson (Cal. App. 2020)",U.ca('HSC','11362.1')],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Adults can refuse the roadside breath test and field tests; the officer must tell you that. Not if you're under 21 or on DUI probation. Refusing the test after a DUI arrest: 1-year suspension, longer for repeats.","Cal. Veh. Code §§23612, 13353",U.ca('VEH','23612')]]],
+["Recording",[["You can record police doing their jobs in public. California needs everyone's consent only for truly private conversations.","Cal. Penal Code §§148(g), 632; Askins v. DHS (9th Cir. 2018)",U.ca('PEN','148')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers must announce who they are and why and be refused before breaking in. A judge can't approve skipping that ahead of time.","Cal. Penal Code §1531; Parsley v. Superior Court (Cal. 1973)",U.ca('PEN','1531')],["Search warrants are served 7 AM to 10 PM unless a judge allowed night service. You get a receipt for anything taken.","Cal. Penal Code §§1533, 1535",U.ca('PEN','1533')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry,["Officers must state the reason before questioning you on a stop.","Cal. Veh. Code §2806.5",U.ca('VEH','2806.5')]]],
+["Your name and ID",[["California has no stop-and-identify law. Staying silent isn't a crime. Giving a false name once detained is.","Kolender v. Lawson (1983); Cal. Penal Code §148.9",U.ca('PEN','148.9')]]],
+["Recording police",[["Recording police in public, by itself, is not obstruction and isn't a reason to detain or arrest you. Don't physically interfere. California has no buffer law.","Cal. Penal Code §148(g)",U.ca('PEN','148')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["You have the right to record local and state public meetings unless it's persistently disruptive.","Cal. Gov. Code §§54953.5, 11124.1",U.ca('GOV','54953.5')]]],
+["Courthouses",[["Don't record anywhere in a courthouse without permission. Many courts ban it in hallways too.","Cal. Rules of Court, rule 1.150","https://www.courts.ca.gov/cms/rules/index.cfm?title=one&linkid=rule1_150"]]],
+["Being told to leave",[["In a public office, it's a crime only if you obstruct or intimidate people and then refuse to leave when told. Leave and complain later.","Cal. Penal Code §602.1",U.ca('PEN','602.1')]]]]}},
+R:{"Cannabis smell":"In California legal cannabis can't be the reason to search you. Odor plus signs of illegal use can be.",
+"They ask for ID":"Drivers must show a physical license. Passengers and people walking in California don't have to give a name. Never give a false one.",
+"Sobriety tests":"Adults can refuse the roadside breath test in California. Refusing after a DUI arrest means a 1-year suspension.",
+"They tell you to stop recording":"California law says recording police in public isn't obstruction. Don't interfere.",
+"Detained or arrested":"Don't resist, even if it's wrong. Ask for a lawyer and stop talking.",
+"Told to leave a building":"If asked to leave a public office, leave and complain later."}};
+NAME2AB["California"]="CA";
+/* ---------- ILLINOIS ---------- */
+U.il=function(d){return 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName='+d};
+STATES.IL={name:"Illinois",abbr:"IL",
+warn:"In Illinois, the smell of burnt cannabis alone isn't enough to search your car, but a trained officer smelling RAW cannabis can be. Keep cannabis sealed in an odor-proof container.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist, even if the arrest is unlawful: that's no defense in Illinois. Resisting is up to 364 days, with mandatory jail or community service; a felony if an officer is hurt.","720 ILCS 5/31-1, 5/7-7",'https://www.ilga.gov/Documents/legislation/ilcs/documents/072000050K31-1.htm'],
+["Under 18: if police lie to a minor during station-house questioning in a felony case, the confession is presumed thrown out. Under 15, a lawyer must be present for homicide and sex-offense questioning.","725 ILCS 5/103-2.2; 705 ILCS 405/5-170",U.il('072500050K103-2.2')],
+["Chokeholds are banned except where deadly force is justified.","720 ILCS 5/7-5.5",U.il('072000050K7-5.5')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department.",{"Cook":"Chicago: Civilian Office of Police Accountability (COPA), 24-hour line (312) 743-2672, https://www.chicagocopa.org/complaints/"},cty,"Illinois State Police complaints: https://isp.illinois.gov/InternalInvestigations/CitizenComplaint<br>Illinois AG Civil Rights hotline: 1-877-581-3692, civilrights@ilag.gov<br>ACLU of Illinois: 312-201-9740, https://www.aclu-il.org/intake");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your license and registration card. Insurance can be shown on your phone. Carry your physical license: police don't have to accept the phone ID, and showing it isn't consent to search your phone.","625 ILCS 5/6-112, 5/3-411, 5/7-602",U.il('062500050K6-112')],["If you have a concealed-carry license and are asked, you must say you have a gun and show the license.","430 ILCS 66/10(h)",U.il('043000660K10')],FEDSEC.out]],
+["Passengers",[["No Illinois law makes a passenger show ID just for being in the car. Giving a false name once detained is a crime.","720 ILCS 5/31-4.5",U.il('072000050K31-4.5')]]],
+["Searches",[FEDSEC.noconsent,["Burnt-cannabis smell alone is not enough to search. Raw-cannabis smell can be, because cannabis in a car must be in a sealed, odor-proof container.","People v. Redmond (Ill. 2024); People v. Molina (Ill. 2024); 625 ILCS 5/11-502.15",'https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-502.15.htm'],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["For adults with a regular license, refusing the roadside breath test doesn't suspend your license, but it can count toward arrest. Refusing the test after arrest: 12-month suspension (3 years for repeats), and it can be used at trial.","625 ILCS 5/11-501.5, 5/11-501.1",U.il('062500050K11-501.1')]]],
+["Recording",[["Openly recording police in public is legal. Illinois only bans SECRET recording of truly private conversations.","720 ILCS 5/14-2; ACLU v. Alvarez (7th Cir. 2012)",U.il('072000050K14-2')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["No-knock entry needs a judge's specific approval. A warrant must be used within 96 hours. You get a receipt for anything taken.","725 ILCS 5/108-8, 5/108-6",'https://www.ilga.gov/legislation/ilcs/fulltext?DocName=072500050K108-8']]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Illinois has a stop-and-identify law: if police reasonably suspect you of an offense, they may ask your name, address and what you're doing. The law sets no penalty for refusing. Never give a false name: that's a crime.","725 ILCS 5/107-14; 720 ILCS 5/31-4.5",U.il('072500050K107-14')]]],
+["Recording police",[["You can openly record police in public. Don't physically interfere. Illinois has no buffer law.","720 ILCS 5/14-2; ACLU v. Alvarez (7th Cir. 2012)",U.il('072000050K14-2')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Anyone may record open meetings of public bodies, under reasonable rules.","5 ILCS 120/2.05",U.il('000501200K2.05')]]],
+["Courthouses",[["Recording in a courtroom needs permission. Starting Jan 1, 2027, it's illegal to record or livestream a crime victim or witness in a courthouse without permission.","Ill. S. Ct. Rule 44; SB 4038 (2026)",'https://ilga.gov/Legislation/PublicActs/View/104-0750']]],
+["Being told to leave",[["Staying after you've been told to leave is criminal trespass (up to 180 days). Leave and complain later.","720 ILCS 5/21-3",'https://www.ilga.gov/documents/legislation/ilcs/documents/072000050K21-3.htm']]]]}},
+R:{"Cannabis smell":"In Illinois burnt-cannabis smell alone isn't enough to search, but raw-cannabis smell can be. Say you don't consent.",
+"They ask for ID":"Drivers must show a license. If police suspect you of an offense in Illinois they can ask your name, but there's no penalty for refusing. Never give a false name.",
+"Sobriety tests":"Adults can refuse the roadside breath test in Illinois. Refusing after arrest means a 12-month suspension.",
+"They tell you to stop recording":"Openly recording police in public is legal in Illinois. Don't interfere.",
+"Detained or arrested":"Don't resist: an unlawful arrest is no defense in Illinois. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being told to leave is trespass in Illinois. Leave and complain later."}};
+NAME2AB["Illinois"]="IL";
+/* ---------- OHIO ---------- */
+U.oh=function(s){return 'https://codes.ohio.gov/ohio-revised-code/section-'+s};
+STATES.OH={name:"Ohio",abbr:"OH",
+warn:"Ohio has a stop-and-identify law, and since Oct 6, 2026 you must give your name at a traffic stop. There's also a new 15-foot buffer law around first responders.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Never physically resist, even if you think the arrest is wrong. Resisting with force is up to 180 days; if an officer is hurt it's a felony (up to 18 months).","Ohio R.C. 2921.33",U.oh('2921.33')],
+["If you must give your name, address and date of birth, you still don't have to answer anything else. Say you're staying silent.","Ohio R.C. 2921.29",U.oh('2921.29')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department.",{"Franklin":"Columbus: Civilian Police Review Board / Inspector General, https://www.columbus.gov/Government/Inspector-General","Cuyahoga":"Cleveland Office of Professional Standards: https://www.clevelandohio.gov/city-hall/ops","Hamilton":"Cincinnati Citizen Complaint Authority: https://www.cincinnati-oh.gov/ccia/contact-us/"},cty,"Ohio State Highway Patrol: https://statepatrol.ohio.gov/help-center<br>ACLU of Ohio: https://www.acluohio.org/resources/need-legal-help");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your license when asked. Carry the physical card: Ohio's phone ID may not be accepted at stops. Insurance can be on your phone.","Ohio R.C. 4507.35, 4509.101",U.oh('4507.35')],["Since Oct 6, 2026, refusing to give your name at a traffic stop is a crime. (Whether this covers passengers isn't clear yet. Give your true name.)","Ohio R.C. 4513.36 (HB 492)",U.oh('4513.36')],FEDSEC.out]],
+["Searches",[FEDSEC.noconsent,["Cannabis smell is unsettled in Ohio. Some appeals courts say smell alone is no longer enough, others say burnt-cannabis smell still is. The Ohio Supreme Court is deciding it. Don't consent; challenge it in court later.","State v. Gray (1st Dist. 2025); State v. Dejournett (9th Dist. 2026)",'https://www.supremecourt.ohio.gov/rod/docs/pdf/8/2026/2026-Ohio-1045.pdf'],["Opened cannabis containers must be in the trunk or behind the last upright seat.","Ohio R.C. 3796.062",U.oh('3796.062')],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["No Ohio law punishes refusing roadside tests before arrest. Refusing the test after arrest: 1-year license suspension, longer for repeats.","Ohio R.C. 4511.191, 4510.02",U.oh('4511.191')]]],
+["Recording",[["Ohio is one-party consent: you can record a conversation you're part of. Keep your distance from police.","Ohio R.C. 2933.52",U.oh('2933.52')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers must announce who they are and why and be refused before breaking in. No-knock entry needs a judge's finding that announcing would endanger officers.","Ohio R.C. 2935.12, 2933.231",U.oh('2933.231')],["Warrants are served 7 AM to 8 PM unless a judge allows otherwise. You get a copy and a receipt.","Ohio Crim. R. 41",""]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Ohio has a stop-and-identify law: if police reasonably suspect you of a crime (or of witnessing one), you must give your name, address and date of birth. Nothing more. A false statement is a crime.","Ohio R.C. 2921.29, 2921.13",U.oh('2921.29')]]],
+["Recording and the 15-foot rule",[["You can record police. Since Oct 6, 2026, staying within 15 feet of first responders working, after being told to back off, can be charged as obstruction. Step back and keep filming.","Ohio R.C. 2921.31 (HB 20)",U.oh('2921.31')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["The public may record open meetings, under reasonable rules that prevent disruption.","Ohio R.C. 121.22",U.oh('121.22')]]],
+["Courthouses",[["No recording in a courtroom without the judge's permission. Check signs at the door.","Ohio Sup. R. 12",""]]],
+["Being told to leave",[["Refusing to leave after being told to is criminal trespass. Leave and complain later.","Ohio R.C. 2911.21",U.oh('2911.21')]]]]}},
+R:{"Cannabis smell":"Cannabis smell is unsettled in Ohio right now. Say you don't consent and challenge it later.",
+"They ask for ID":"In Ohio you must give your name at a traffic stop, and your name, address and birth date if suspected of a crime. Nothing more.",
+"Sobriety tests":"Ohio doesn't punish refusing roadside tests before arrest. Refusing after arrest means a 1-year suspension.",
+"They tell you to stop recording":"You can record police in Ohio. If told to back off, stay 15 feet away and keep filming.",
+"Detained or arrested":"Don't resist. Ask for a lawyer and stop talking. Fight it later.",
+"Told to leave a building":"Refusing to leave when told is trespass in Ohio. Leave and complain later."}};
+NAME2AB["Ohio"]="OH";
+/* ---------- GEORGIA ---------- */
+STATES.GA={name:"Georgia",abbr:"GA",
+warn:"In Georgia, the smell of marijuana can still give police probable cause to search, even though hemp is legal.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist. Obstructing an officer is a misdemeanor; doing it with violence is a felony (1 to 5 years).","O.C.G.A. 16-10-24",'https://law.justia.com/codes/georgia/title-16/chapter-10/article-2/section-16-10-24/'],
+["Never give a false name, address or birth date to an officer who has detained you.","O.C.G.A. 16-10-25",'https://law.justia.com/codes/georgia/title-16/chapter-10/article-2/section-16-10-25/'],
+["Children: courts weigh age, whether a parent was notified and whether rights were explained. Ask for a parent and a lawyer.","Riley v. State (Ga. 1976)",""],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department (professional standards / internal affairs).",{"Fulton":"Atlanta Citizen Review Board: 404-865-8622, acrb@atlantaga.gov, https://acrbgov.org/file-a-complaint/","Clarke":"Athens-Clarke Office of Professional Standards: https://www.accgov.com/2902/Professional-Standards"},cty,"Officer certification complaints: Georgia POST, (770) 732-5604, https://gapost.org/divisions/investigations-division/<br>ACLU of Georgia: https://www.acluga.org/seeking-legal-help-aclu-georgia/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry your physical license and show it when asked (a phone license doesn't count). Insurance proof can be on your phone.","O.C.G.A. 40-5-29, 40-6-10",'https://dds.georgia.gov/press-releases/2023-05-26/georgians-must-continue-carry-their-physical-drivers-licenses-law'],FEDSEC.out]],
+["Passengers",[["No Georgia law makes a passenger show ID. You can stay silent, but never give a false name.","O.C.G.A. 16-10-25",'https://law.justia.com/codes/georgia/title-16/chapter-10/article-2/section-16-10-25/']]],
+["Searches",[FEDSEC.noconsent,["Georgia courts still let marijuana smell count as probable cause, even with legal hemp. A 2026 bill to change that failed.","Gowen v. State (Ga. App. 2022)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["You can refuse breath tests, and refusing a breath test can't be used against you at trial. Refusing a BLOOD test after arrest can be. Refusing the state test after arrest brings about a 1-year suspension.","Elliott v. State (Ga. 2019); Dias v. State (Ga. 2025); O.C.G.A. 40-5-67.1",'https://images.law.com/contrib/content/uploads/documents/404/26434/GSC-Elliott-v.-State-opinion-2019.pdf']]],
+["Recording",[["Georgia is one-party consent. The federal appeals court for Georgia protects recording police in public, with reasonable limits.","O.C.G.A. 16-11-66; Smith v. City of Cumming (11th Cir. 2000)",""]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers may use force to enter only after announcing who they are and why. No-knock entry needs a judge's specific OK.","O.C.G.A. 17-5-27",'https://law.justia.com/codes/georgia/2020/title-17/chapter-5/article-2/section-17-5-27/']]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Georgia has no general stop-and-identify law, but under the loitering law refusing to identify can count toward arrest. A false name is a crime.","O.C.G.A. 16-11-36, 16-10-25",'https://law.justia.com/codes/georgia/title-16/chapter-11/article-2/section-16-11-36/']]],
+["Recording police",[["You can record police in public. Georgia has no buffer law (a 25-foot bill died in 2026). Blocking streets is now a more serious misdemeanor.","Smith v. City of Cumming (11th Cir. 2000); SB 443 (2026)",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["The public may make audio and video recordings of open meetings.","O.C.G.A. 50-14-1(c)",""]]],
+["Courthouses",[["Recording in a courtroom needs the judge's approval. Many courthouses restrict phones.","Uniform Superior Court Rule 22",""]]],
+["Being told to leave",[["Staying after the person in charge tells you to leave is criminal trespass (up to 12 months). Leave and complain later.","O.C.G.A. 16-7-21",'https://law.justia.com/codes/georgia/title-16/chapter-7/article-2/part-1/section-16-7-21/']]]]}},
+R:{"Cannabis smell":"In Georgia the smell of marijuana can still count as probable cause. Say you don't consent anyway.",
+"They ask for ID":"Drivers must show a physical license. Passengers and people walking in Georgia don't have to, but never give a false name.",
+"Sobriety tests":"You can refuse breath tests in Georgia and that can't be used at trial. A blood-test refusal can.",
+"They tell you to stop recording":"Georgia is one-party consent and you can record police in public. Don't interfere.",
+"Detained or arrested":"Don't resist. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being told to leave is trespass in Georgia. Leave and complain later."}};
+NAME2AB["Georgia"]="GA";
+/* ---------- MICHIGAN ---------- */
+U.mi=function(s){return 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-'+s};
+STATES.MI={name:"Michigan",abbr:"MI",
+warn:"In Michigan, refusing the roadside breath test is a civil infraction (a ticket). Resisting or obstructing police is always a felony, and it includes knowingly ignoring a lawful command.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist. Resisting or obstructing is a felony (up to 2 years), and more if someone is hurt. Whether the arrest was lawful gets decided later in court.","MCL 750.81d; People v. Moreno (Mich. 2012)",U.mi('750-81d')],
+["You can stay silent. But if an officer tells you a criminal investigation is under way, knowingly lying about an important fact is a crime.","MCL 750.479c",U.mi('750-479c')],
+["Children: police must immediately try to notify a parent when they take a child into custody. Questioning about major felonies must be fully video recorded.","MCL 712A.14; MCL 763.8",U.mi('712A-14')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department, or with the Michigan Department of Civil Rights within 180 days: 800-482-3604, michigan.gov/mdcr.",{"Wayne":"Detroit: Board of Police Commissioners, Office of the Chief Investigator, 313-596-2499 (file within a year)","Kent":"Grand Rapids Office of Oversight and Public Accountability: (616) 456-4672, OPA@grcity.us","Washtenaw":"Ann Arbor Police Oversight Commission: 734-794-6291 ext. 42901, icpoc@a2gov.org"},cty,"Michigan State Police Professional Standards: 517-284-3278, MSPIA@michigan.gov<br>ACLU of Michigan: 313-578-6800, aclumich.org");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry your physical license and show it when asked. A license on your phone doesn't count in Michigan yet.","MCL 257.311",U.mi('257-311')],["Registration and insurance can be shown on your phone. The officer may only look at that document, and showing your phone isn't consent to search it.","MCL 257.223, 257.328",U.mi('257-328')],["Drivers must not give false ID information.","MCL 257.324(1)(h)",U.mi('257-324')],FEDSEC.out]],
+["Passengers",[["No Michigan law makes a passenger show ID unless they're suspected of something. Never give a false name.","",""]]],
+["Searches",[FEDSEC.noconsent,["The smell of marijuana alone is no longer enough to search your car. Police need probable cause that a crime (not just a ticket-level infraction) will be found.","People v. Armstrong (Mich. 2025); People v. Wilkins (Mich. 2026)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Refusing the roadside breath test is a civil infraction (a ticket). Refusing the chemical test after arrest: license suspended 1 year (2 years for a second within 7 years) and 6 points. Ask for a hearing within 14 days.","MCL 257.625a, 257.625f",U.mi('257-625f')]]],
+["Recording",[["In Michigan you can record a conversation you're part of. Recording police doing their jobs in public is generally fine. Obey lawful orders to step back.","Sullivan v. Gray (Mich. App. 1982); Grady v. Cratsenburg (6th Cir. 2026)",""]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers may break in only after announcing who they are and why and being refused.","MCL 780.656",U.mi('780-656')],["You get a copy of the warrant and a list of what was taken.","MCL 780.655",U.mi('780-655')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Michigan has no general stop-and-identify law. Staying silent is protected. Lying during a criminal investigation is a crime.","MCL 750.479c",U.mi('750-479c')]]],
+["Recording police",[["You can record police in public. The federal appeals court for Michigan hasn't clearly protected it, so keep your distance and obey orders to step back. A 25-foot buffer bill passed the House in 2026 but is NOT law.","Grady v. Cratsenburg (6th Cir. 2026); HB 5574 (2026)","https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5574"]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["You have the right to record and broadcast public meetings without permission. You can only be removed for actually breaching the peace.","MCL 15.263",U.mi('15-263')]]],
+["Courthouses",[["No recording in a courtroom without the judge's OK. Elsewhere in the courthouse, don't photograph or record a person without their consent.","Mich. Court Rule 8.115","https://www.courts.michigan.gov/rules-administrative-orders-and-jury-instructions/court-rules/"]]],
+["Being told to leave",[["Staying after the owner or occupant tells you to leave is trespass (up to 30 days). Leave and complain later.","MCL 750.552",U.mi('750-552')]]]]}},
+R:{"Cannabis smell":"In Michigan the smell of marijuana alone is not enough to search your car.",
+"They ask for ID":"Drivers must show a physical license. Passengers and people walking in Michigan don't have to. Never give a false name.",
+"Sobriety tests":"Refusing the roadside breath test in Michigan is a ticket. Refusing the test after arrest means a 1-year suspension.",
+"They tell you to stop recording":"You can record police in public in Michigan. Don't interfere, and step back if lawfully ordered.",
+"Detained or arrested":"Don't resist: in Michigan resisting is a felony. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being told to leave is trespass in Michigan. Leave and complain later."}};
+NAME2AB["Michigan"]="MI";
+/* ---------- MASSACHUSETTS ---------- */
+U.ma=function(p,t,c,s){return 'https://malegislature.gov/Laws/GeneralLaws/Part'+p+'/Title'+t+'/Chapter'+c+'/Section'+s};
+STATES.MA={name:"Massachusetts",abbr:"MA",
+warn:"In Massachusetts, SECRETLY recording a conversation can be a felony. Record openly (phone visible). A federal court allows secretly recording police on duty in public, but state prosecutors aren't bound by it.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist: an unlawful arrest is no defense unless the officer uses excessive force. Resisting is up to 2½ years.","Mass. G.L. c. 268 §32B",U.ma('IV','I','268','32B')],
+["Under 18: a child's waiver of rights generally needs a real chance to talk with a parent, interested adult or lawyer. Under 14, the adult must be present.","Commonwealth v. A Juvenile (Mass. 1983); Commonwealth v. Smith (Mass. 2015)",""],
+["Chokeholds are banned. Officers must step in to stop unreasonable force and report it.","Mass. G.L. c. 6E §§14, 15",U.ma('I','II','6E','15')],
+["Giving a false name after an arrest is a crime (up to 1 year).","Mass. G.L. c. 268 §34A",U.ma('IV','I','268','34A')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department, or with the POST Commission for any officer in the state: https://policecomplaints.mass.gov/",{"Suffolk":"Boston: Office of Police Accountability and Transparency, 617-635-4224, OPAT@boston.gov","Middlesex":"Cambridge Police Review & Advisory Board: 617-349-6155, prab@cambridgema.gov (within 60 days)"},cty,"State Police: (508) 988-7003, publicresponsereports@pol.state.ma.us<br>AG Civil Rights Division: (617) 963-2917<br>ACLU of Massachusetts: 617-482-3170, legalresources@aclum.org");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry your physical license and registration and show them when asked. Refusing your name or license, or giving a false name, is a $100 fine. No digital license yet.","Mass. G.L. c. 90 §§11, 25",U.ma('I','XIV','90','25')]]],
+["Getting out of the car",[["Unlike federal law, Massachusetts police need a reason (safety, suspicion of a crime, or grounds to search) to order you out. If ordered, get out and challenge it later.","Commonwealth v. Gonsalves (Mass. 1999)",""]]],
+["Passengers",[["No Massachusetts law makes a passenger give a name unless suspected of a crime. Exception: an unbelted passenger 16+ getting a seat-belt ticket.","Commonwealth v. Mitchell (Mass. App. 2024)","https://www.aclum.org/seeking-legal-help-aclu/"]]],
+["Searches",[FEDSEC.noconsent,["The smell of cannabis, burnt or unburnt, isn't enough to search you or even order you out of the car.","Commonwealth v. Cruz (Mass. 2011); Commonwealth v. Overmyer (2014)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Roadside breath and field tests have no license penalty for refusing, and a field-test refusal can't be used at trial. Refusing the breath test after arrest: 180-day suspension or more, but that refusal can't be used against you at trial.","Mass. G.L. c. 90 §24; Commonwealth v. McGrail (1995)",U.ma('I','XIV','90','24')]]],
+["Recording",[["Record OPENLY. Secret recording is a felony in Massachusetts, except secretly recording police on duty in public, which a federal court protects.","Mass. G.L. c. 272 §99; Glik v. Cunniffe (1st Cir. 2011); Martin v. Rollins (1st Cir. 2020)",U.ma('IV','I','272','99')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Police must knock and announce. Only a judge can allow no-knock entry, only to protect lives, and evidence from a violation is thrown out.","Mass. G.L. c. 276 §2D",U.ma('IV','II','276','2D')],["Searches happen in the daytime unless the warrant says nighttime.","Mass. G.L. c. 276 §2",U.ma('IV','II','276','2')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Massachusetts has no stop-and-identify law. On foot, you can decline to give your name. Since Sept 2026, local police generally can't ask about immigration status.","ACLU of Massachusetts; Mass. G.L. c. 147 §64 (2026)","https://www.aclum.org/seeking-legal-help-aclu/"]]],
+["Recording police",[["Record openly. Secretly recording police on duty in public is protected by a federal court. There's no buffer law.","Glik v. Cunniffe (1st Cir. 2011); Martin v. Rollins (1st Cir. 2020)",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Anyone may record an open public meeting after telling the chair.","Mass. G.L. c. 30A §20(f)",U.ma('I','III','30A','20')]]],
+["Courthouses",[["No photos or video anywhere inside a courthouse without permission. Your device can be taken.","SJC Rule 1:19; Trial Court AO 21-1","https://www.mass.gov/supreme-judicial-court-rules/supreme-judicial-court-rule-119-electronic-access-to-the-courts"]]],
+["Being told to leave",[["Staying after being told to leave is trespass (up to 30 days). Leave and complain later.","Mass. G.L. c. 266 §120",U.ma('IV','I','266','120')]]]]}},
+R:{"Cannabis smell":"In Massachusetts the smell of cannabis isn't enough to search you or order you out of the car.",
+"They ask for ID":"Drivers must give a name and show a license. Passengers and people walking in Massachusetts don't have to. Never give a false name.",
+"Sobriety tests":"Roadside tests have no license penalty in Massachusetts. Refusing after arrest means a suspension, but it can't be used at trial.",
+"They tell you to stop recording":"Record openly in Massachusetts. Secret recording can be a felony, except police on duty in public.",
+"Detained or arrested":"Don't resist, even if the arrest is unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being told to leave is trespass in Massachusetts. Leave and complain later."}};
+NAME2AB["Massachusetts"]="MA";
 
 var CUR=STATES.MD, R_MD=R;
 function buildR(st){ if(!st.R) return R_MD; return R_MD.map(function(r){var o=st.R[r[1]]; if(!o) return (/Md\./.test(r[5]))?[r[0],r[1],r[2],r[3],r[4].replace(/ in Maryland/g,''),'','']:r; return [r[0],r[1],r[2],r[3],o,'',''];}).filter(Boolean);}
