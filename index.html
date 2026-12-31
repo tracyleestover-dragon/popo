@@ -58,12 +58,12 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 </style></head><body><div class="wrap">
 
 <header>
-<small>The Police App · MD · DC · VA · PA · DE</small>
+<small>The Police App · 11 states + DC · federal rights everywhere</small>
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
-<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Virginia, Pennsylvania and Delaware. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
+<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Virginia, Pennsylvania, Delaware, North Carolina, West Virginia, New Jersey, New York, Texas and Florida. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
 <div id="loc">Finding your location…</div>
-<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="VA">Virginia</option><option value="PA">Pennsylvania</option><option value="DE">Delaware</option><option value="US">Another state (federal rights)</option></select></div>
+<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="VA">Virginia</option><option value="PA">Pennsylvania</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="TX">Texas</option><option value="WV">West Virginia</option><option value="US">Another state (federal rights)</option></select></div>
 </header>
 
 <button class="mic" id="mic">🎙️ Police are here</button>
@@ -577,6 +577,241 @@ R:{"License and registration":"Drivers must show a license when asked.",
 /* Maryland keeps the original data */
 STATES.MD={name:"Maryland",abbr:"MD",D:D,always:ALWAYS,R:null,complaint:null};
 var NAME2AB={"Maryland":"MD","Virginia":"VA","Pennsylvania":"PA","Delaware":"DE","District of Columbia":"DC","Washington, D.C.":"DC","Washington DC":"DC","Washington, DC":"DC"};
+/* ---------- NORTH CAROLINA ---------- */
+U.nc=function(ch,s){return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'+ch+'/GS_'+s+'.html'};
+STATES.NC={name:"North Carolina",abbr:"NC",
+warn:"In North Carolina, refusing to give your name during a lawful stop can be charged as resisting an officer. If police are investigating you or writing you a ticket, give your true name.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist. Resisting, delaying or obstructing an officer is a misdemeanor, and a felony if an officer is seriously hurt. Never use force against an officer, even if the arrest is unlawful.","N.C.G.S. §§14-223, 15A-401(f)",U.nc('14','14-223')],
+["Under 16: a confession can't be used unless a parent, guardian or lawyer was there. Every juvenile must be told they can have a parent and a lawyer present.","N.C.G.S. §7B-2101",U.nc('7B','7B-2101')],
+["Officers may use only reasonably necessary force, and must try to stop another officer's excessive force and report it.","N.C.G.S. §15A-401(d1)",U.nc('15A','15A-401')],
+["Body-cam video isn't a public record. If you're in it, ask the agency in writing to view it. Getting a copy needs a court order.","N.C.G.S. §132-1.4A",U.nc('132','132-1.4A')],
+FEDSEC.write],
+complaint:function(cty){var h='<h3>Filing a complaint</h3><p style="margin:4px 0">File with the officer\'s own department. Some cities have review boards.</p>';
+ var m={"Mecklenburg":"Charlotte Citizens Review Board: 704-999-1583","Guilford":"Greensboro Police Community Review Board: 336-373-2082","Durham":"Durham Civilian Police Review Board: 919-560-4222","Wake":"Raleigh: complaints go to the Raleigh Police Department (the advisory board doesn't take them)"};
+ for(var k in m){if(cty.indexOf(k)>-1)h+='<p style="margin:6px 0"><b>'+m[k]+'</b></p>';}
+ return h+'<p style="margin:6px 0;font-size:14px">NC State Highway Patrol: https://www.ncdps.gov/comment-trooper, (919) 733-7952<br>ACLU of North Carolina: 919-834-3466, contact@acluofnc.org</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license is in my wallet. May I reach for it?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What the driver must do",[["Show your license and give your true name and address. Refusing or lying is a misdemeanor.","N.C.G.S. §20-29",U.nc('20','20-29')],["Since Oct 1, 2026 you don't need a paper registration card. Police check it electronically.","N.C.G.S. §20-57 (repealed by S.L. 2026-41)",U.nc('20','20-57')],["Beyond your name and license, you don't have to answer questions.","",""],FEDSEC.out]],
+["Passengers",[["No law makes a passenger give a name, but a passenger who refused while being ticketed was convicted of delaying an officer. If you're being ticketed or investigated, give your true name.","State v. Friend (N.C. App. 2014)",""]]],
+["Searches",[FEDSEC.noconsent,["A consent search can't go past the time or area you agreed to. You get a written receipt for anything taken.","N.C.G.S. §§15A-221 to 15A-223","https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_15A/Article_9.html"],
+["The smell of cannabis is one factor police may use. Since hemp is legal, NC's top court hasn't settled whether smell alone is enough.","State v. Dobson; State v. Rowdy (N.C. 2026)",""],
+FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Police may require the handheld roadside breath test if they suspect drinking. Refusing it can be used in court and to justify an arrest.","N.C.G.S. §20-16.3",U.nc('20','20-16.3')],
+["Refusing the chemical test after a DUI arrest: at least 30 days' immediate license revocation, then 12 months, and the refusal can be used at trial. You can call a lawyer and have a witness, but they won't wait more than 30 minutes.","N.C.G.S. §20-16.2",U.nc('20','20-16.2')]]],
+["Recording",[["North Carolina is a one-party consent state, so you can record a conversation you're part of. The federal appeals court for NC held that livestreaming your own traffic stop is protected speech.","N.C.G.S. §15A-287; Sharpe v. Winterville (4th Cir. 2023)",U.nc('15A','15A-287')]]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers must announce who they are and why before entering, unless announcing would endanger someone's life.","N.C.G.S. §§15A-249, 15A-251",U.nc('15A','15A-249')],
+["Before searching, they must read you the warrant and give you a copy of it and the application. A search warrant is void after 48 hours.","N.C.G.S. §§15A-252, 15A-248",U.nc('15A','15A-252')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Stops and pat-downs",[FEDSEC.terry,["If it's just a casual conversation (no suspicion), you're free to walk away, and that isn't resisting.","UNC School of Government",""],["A pat-down can't be used to grab your ID.","In re D.B. (N.C. App.)",""]]],
+["Your name and ID",[["NC has no stop-and-identify law, but courts have upheld resisting charges for refusing to give a name during a lawful stop. Give your true name if lawfully stopped. A false name can also be charged.","State v. Harper (N.C. App. 2022); N.C.G.S. §14-223",U.nc('14','14-223')]]],
+["Recording police",[["Recording police in public is generally protected. Calmly questioning or criticizing an officer is not obstruction.","Sharpe v. Winterville (4th Cir. 2023)",""],
+["A 25-foot buffer law (HB 308) passed in Dec 2026 and is waiting on the governor. If signed, it starts March 1, 2027: after a warning, staying within 25 feet to interfere or harass would be a crime. Just recording would still be allowed.","HB 308 (2025 session)","https://www.ncleg.gov/BillLookUp/2025/H308"]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Public meetings",[["Anyone may photograph, film or record an open government meeting. The board can only say where equipment goes.","N.C.G.S. §143-318.14",U.nc('143','143-318.14')]]],
+["Courthouses",[["Cameras in court only if the judge allows. Many courthouses ban phones entirely. Check the posted rules.","N.C. Gen. R. Prac. 15",""]]],
+["Being told to leave",[["Staying after the person in charge tells you to leave is trespass (a misdemeanor). Disorderly conduct in a public building is also a crime. Leave and complain later.","N.C.G.S. §§14-159.12, 14-159.13, 14-132",U.nc('14','14-159.13')]]]]}},
+R:{"Cannabis smell":"In North Carolina the smell of cannabis is one factor police may use. You can still say no to a search.",
+"They ask for ID":"Drivers must show a license and give a true name and address. If you're lawfully stopped in NC, refusing your name can be charged as resisting, so give your true name.",
+"Sobriety tests":"Police can require the handheld breath test in NC and a refusal can be used against you. Refusing the test after arrest means a 12-month revocation.",
+"They tell you to stop recording":"NC is one-party consent and recording police in public is generally protected. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Don't resist, even if the arrest seems unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after the person in charge tells you to leave is trespass in NC. Leave and complain later.",
+"License and registration":"Drivers must show a license. NC no longer requires a paper registration card."}};
+NAME2AB["North Carolina"]="NC";
+
+/* ---------- shared helpers for batch 2 ---------- */
+var SAYCAR=["Officer, my license, registration and insurance are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],
+SAYDOOR=["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],
+SAYWALK=["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],
+SAYBLD=["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."];
+function cbox(intro,m,cty,tail){var h='<h3>Filing a complaint</h3><p style="margin:4px 0">'+intro+'</p>';for(var k in m){if(cty.indexOf(k)>-1)h+='<p style="margin:6px 0"><b>'+m[k]+'</b></p>';}return h+'<p style="margin:6px 0;font-size:14px">'+tail+'</p>';}
+
+/* ---------- WEST VIRGINIA ---------- */
+U.wv=function(s){return 'https://code.wvlegislature.gov/'+s+'/'};
+STATES.WV={name:"West Virginia",abbr:"WV",
+warn:"In West Virginia, the smell of cannabis alone can still be used to search a car. There's also a new 30-foot buffer law around first responders.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist or run. Obstructing an officer is up to 1 year. Running away on foot now brings mandatory jail time (10 days for a first offense).","W. Va. Code §61-5-17",U.wv('61-5-17')],
+["Under 14: statements to police can't be used unless the child's lawyer was there. Ages 14 and 15: a lawyer, or a parent who was told the child's rights, must be present.","W. Va. Code §49-4-701",U.wv('49-4-701')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's own department.",{"Monongalia":"Morgantown Civilian Police Review and Advisory Board (reviews policies): https://www.morgantownwv.gov/640/Civilian-Police-Review-and-Advisory-Boar","Cabell":"Huntington PD Office of Professional Standards: hpdwv.com"},cty,"West Virginia State Police Professional Standards: 304-746-2110<br>ACLU of West Virginia: 304-345-9246, https://www.acluwv.org/legal-assistance/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry your license and show it when asked.","W. Va. Code §17B-2-9",U.wv('17B-2-9')],["Show registration and proof of insurance when asked. A copy on your phone counts.","W. Va. Code §§17A-3-13, 17D-2A-4",U.wv('17D-2A-4')],FEDSEC.out]],
+["Passengers",[["No West Virginia law makes a passenger give a name. Refusing alone isn't obstruction, but it can be if the officer tells you why they need it. Never give a false name.","State v. Srnsky (W. Va. 2003)",""]]],
+["Searches",[FEDSEC.noconsent,["West Virginia courts still allow a car search based only on a strong smell of cannabis.","State v. Moore (W. Va. 2020)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Police may ask for a handheld breath test if they think you're impaired. It's only used to decide whether to arrest.","W. Va. Code §17C-5-5",U.wv('17C-5-5')],
+["After arrest, a blood test needs your written consent or a warrant. Refusing the breath test after arrest: license revoked 1 year (or 45 days plus interlock), 10 years for a second refusal. You have 15 minutes to change your mind.","W. Va. Code §§17C-5-4, 17C-5-7, 17C-5-7a",U.wv('17C-5-7')]]],
+["Recording",[["West Virginia is a one-party consent state. The federal appeals court for WV held that livestreaming your own traffic stop is protected speech.","W. Va. Code §62-1D-3; Sharpe v. Winterville (4th Cir. 2023)",U.wv('62-1D-3')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["At a home, officers must announce who they are and why, and be refused, before forcing entry.","W. Va. Code §62-1A-5",U.wv('62-1A-5')],["If they take anything, you get a copy of the warrant and a receipt. Warrants expire after 10 days. They can be served day or night.","W. Va. Code §§62-1A-3, 62-1A-4",U.wv('62-1A-4')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["West Virginia has no stop-and-identify law. Refusing your name alone isn't obstruction. Don't lie: stay silent instead.","State v. Srnsky (W. Va. 2003)",""]]],
+["Recording and the 30-foot rule",[["You can record police in public. But after a verbal warning, staying within 30 feet of a first responder while getting in their way or threatening them is a crime (up to 1 year).","W. Va. Code §61-5-31 (2026)",U.wv('61-5-31')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["You may record open public meetings. The agency can say where equipment goes but can't call normal recording a disruption.","W. Va. Code §6-9A-9",U.wv('6-9A-9')]]],
+["Courthouses",[["Cameras in court only with the judge's OK, requested a day ahead. Federal courthouses ban photos and recording.","W. Va. Trial Court Rule 8","https://www.courtswv.gov/legal-community/court-rules/wv-trial-court-rules-contents"]]],
+["Being told to leave",[["Refusing to leave a building when asked is trespass (fine up to $100). Leave and complain later.","W. Va. Code §61-3B-2",U.wv('61-3B-2')]]]]}},
+R:{"Cannabis smell":"In West Virginia, a strong smell of cannabis can still be used to search a car. You can still say you don't consent.",
+"They ask for ID":"Drivers must show a license. Passengers and people walking in WV don't have to give a name. Never give a false one.",
+"Sobriety tests":"Refusing the breath test after arrest in WV means losing your license for at least a year. A blood test needs your written consent or a warrant.",
+"They tell you to stop recording":"WV is one-party consent and you can record police. Step back if warned: there's a 30-foot buffer law.",
+"Detained or arrested":"Don't resist or run. Fleeing on foot in WV brings mandatory jail. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Refusing to leave a building when asked is trespass in WV. Leave and complain later."}};
+
+/* ---------- NEW JERSEY ---------- */
+STATES.NJ={name:"New Jersey",abbr:"NJ",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist or run, even from a stop you think is illegal. You can be charged with obstruction or resisting. Challenge it in court.","N.J.S.A. 2C:29-1, 2C:29-2; State v. Crawley (2007)",""],
+["Under 14: a statement taken without a parent present is usually thrown out.","State v. Presha (N.J. 2000)",""],
+["State policy makes force a last resort and requires officers to step in and report another officer's excessive force.","NJ Attorney General Use of Force Policy","https://www.nj.gov/oag/dcj/agguide/directives/ag-Directive-2022-4_Statewide-Vehicular-Pursuit-Policy-and-Use-of-Force-Policy-Addendum-A-Addendum-B.pdf"],
+["Ask that any body-camera video be preserved.","",""],FEDSEC.write],
+complaint:function(cty){return cbox("Every New Jersey police department must take complaints through its Internal Affairs unit.",{"Essex":"Newark Civilian Complaint Review Board"},cty,"NJ State Police complaints: https://njsp.njoag.gov/division/office-of-professional-standards/how-to-file-a-complaint/<br>Discrimination: NJ Division on Civil Rights<br>ACLU of New Jersey: https://www.aclu-nj.org/seeking-legal-help-aclu/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your license, registration and insurance card when asked.","N.J.S.A. 39:3-29",""],FEDSEC.out]],
+["Passengers",[["No New Jersey law makes a passenger give a name. You can politely decline unless you're suspected of something. Never give a false name.","",""]]],
+["Searches",[["In New Jersey police need reasonable suspicion of a crime before they can even ASK to search your car. Consent counts only if you knew you could refuse. You can say no.","State v. Carty (N.J. 2002)",""],
+["The smell of cannabis alone is not a reason to search you.","NJ cannabis law (2021)",""],
+["Police can search a car at the roadside on probable cause, but once it's towed to a lot they generally need a warrant.","State v. Witt (2015); State v. Fenimore (2025)",""],
+FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["NJ police generally don't use roadside handheld breath tests. The real breath test is at the station after arrest. Refusing it is a separate offense with fines, license loss and an ignition interlock.","N.J.S.A. 39:4-50.2, 39:4-50.4a",""]]],
+["Recording",[["New Jersey is a one-party consent state. The federal appeals court for NJ protects recording police in public.","Fields v. Philadelphia (3d Cir. 2017)","https://www.aclupa.org/cases/fields-v-city-philadelphia/"]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers usually must knock and announce. State policy strongly limits no-knock warrants.","NJ AG Directive 2021-12","https://www.nj.gov/oag/dcj/agguide/directives/ag-Directive-2021-12_No-Knock-Warrants.pdf"],["They must leave a copy of the warrant and a receipt for anything taken.","N.J. Court Rule 3:5-5",""]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry,["If you're free to leave, walk away calmly. Don't run from a stop, even one you think is illegal.","State v. Crawley (N.J. 2007)",""]]],
+["Your name and ID",[["New Jersey has no stop-and-identify law. Giving a false name to avoid arrest is a crime. Stay silent instead.","N.J.S.A. 2C:29-3",""]]],
+["Recording police",[["You can record police in public. Don't interfere.","Fields v. Philadelphia (3d Cir. 2017)","https://www.aclupa.org/cases/fields-v-city-philadelphia/"]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["You have the right to videotape public meetings. Officials can set reasonable rules but can't ban it.","Tarus v. Borough of Pine Hill (N.J. 2007)",""]]],
+["Courthouses",[["No photos or recording in a courtroom without the judge's permission.","NJ Courts electronic devices guidelines","https://www.njcourts.gov/sites/default/files/forms/12266_sc_guide_electronic_devices.pdf"]]],
+["Being told to leave",[["Staying after a clear order to leave is defiant trespass. Leave and complain later.","N.J.S.A. 2C:18-3(b)",""]]]]}},
+R:{"They want to search":"You can say no. In New Jersey police need reasonable suspicion before they can even ask to search your car.",
+"Cannabis smell":"In New Jersey the smell of cannabis alone is not a reason to search you.",
+"They ask for ID":"Drivers must show a license. Passengers and people walking in NJ don't have to give a name. Never give a false one.",
+"Sobriety tests":"In New Jersey the breath test is done at the station after arrest. Refusing it is a separate offense.",
+"They tell you to stop recording":"NJ is one-party consent, and recording police in public is protected. Don't interfere.",
+"Detained or arrested":"Don't resist or run. Ask for a lawyer and stop talking. Fight it later.",
+"Told to leave a building":"Staying after a clear order to leave is trespass in NJ. Leave and complain later."}};
+
+/* ---------- NEW YORK ---------- */
+STATES.NY={name:"New York",abbr:"NY",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist, even if the arrest turns out to be unlawful. Resisting arrest is a misdemeanor (up to 364 days).","N.Y. Penal Law §205.30",""],
+["Children: police must try to reach a parent, question the child in a juvenile room, and give the child and parent Miranda warnings.","N.Y. Family Ct. Act §305.2",""],
+["A police chokehold that hurts someone is a felony in New York.","N.Y. Penal Law §121.13-a",""],
+["In NYC, keep the officer's business card. Request body-cam video through a FOIL request.","",""],FEDSEC.write],
+complaint:function(cty){var nyc=/New York County|Kings|Queens|Bronx|Richmond|New York City/.test(cty);
+ var h='<h3>Filing a complaint</h3>';
+ if(nyc) h+='<p style="margin:6px 0"><b>NYPD: Civilian Complaint Review Board, 1-800-341-2272 or 311, https://www.nyc.gov/site/ccrb/complaints/file-a-complaint/file-online.page</b></p>';
+ return h+cbox("File with the officer's department, or with the state Attorney General's Law Enforcement Misconduct office: https://ag.ny.gov/law-enforcement-misconduct-investigative-office",{"Albany":"Albany Community Police Review Board: 518-694-7740, cprb@albanyny.gov","Monroe":"Rochester Police Accountability Board: 585-428-9999"},cty,"NY State Police: https://troopers.ny.gov/contact-us<br>NYCLU: 212-607-3300, legalintake@nyclu.org").replace('<h3>Filing a complaint</h3>','');},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your license, registration and insurance card when asked.","N.Y. Veh. & Traf. Law §§507, 401, 319",""],FEDSEC.out]],
+["Passengers",[["No New York law makes a passenger give a name. Police need a founded suspicion of crime before asking people in the car whether they have weapons.","People v. Garcia (N.Y. 2012)","https://www.nycourts.gov/Reporter/3dseries/2012/2012_08670.htm"]]],
+["Searches",[FEDSEC.noconsent,["The smell of cannabis (burnt or not) or a legal amount can't be the reason to search you. Exception: burnt-cannabis smell can count in an impaired-driving investigation, but not to search the trunk.","N.Y. Penal Law §222.05; People v. Martin (N.Y. 2026)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Refusing the roadside breath screening is a traffic ticket. Field sobriety tests aren't required. Refusing the chemical test after arrest: license revoked at least 1 year plus a $500 civil penalty, and the refusal can be used in court.","N.Y. Veh. & Traf. Law §1194",""]]],
+["Recording",[["New York gives you a legal right to record police if you're not under arrest, and to keep your phone and the recording. It doesn't cover getting in their way.","N.Y. Civil Rights Law §79-p; Massimino v. Benoit (2d Cir. 2026)",""]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Warrants are served 6 AM to 9 PM unless the warrant allows any time. Police must give notice unless a judge allowed no-knock entry. You get a copy and a receipt.","N.Y. Crim. Proc. Law §§690.30, 690.50",""],["In NYC, before a consent search with no other legal basis, officers must tell you that you can say no.","NYC Right to Know Act","https://www1.nyc.gov/site/ccrb/complaints/right-to-know-act.page"]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[["New York has four levels: a request for information or a pointed question (you can leave), a stop (needs reasonable suspicion) and an arrest (needs probable cause). Ask \"Am I free to go?\"","People v. De Bour (N.Y. 1976)",""],FEDSEC.terry]],
+["Your name and ID",[["With reasonable suspicion police may ask your name, address and what you're doing, but New York has no penalty for not answering. Giving a FALSE name is a crime.","N.Y. Crim. Proc. Law §140.50; Penal Law §190.23",""]]],
+["Recording police",[["You have a state-law right to record police in public. That right does NOT cover the inside of police stations, even the lobby: you can be arrested for trespass there.","N.Y. Civil Rights Law §79-p; Reyes v. City of NY (N.Y. 2026)",""],["NYC: officers must identify themselves and offer a business card at the end of many stops.","NYC Right to Know Act","https://www1.nyc.gov/site/ccrb/complaints/right-to-know-act.page"]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Open public meetings may be recorded. The board can only set reasonable rules so it isn't disruptive.","N.Y. Public Officers Law §103(d)",""]]],
+["Courthouses and police stations",[["No photos or filming in courthouses without the judge's permission. Recording inside a police station, including the lobby, isn't protected by state law.","22 NYCRR Part 29; Reyes v. City of NY (2026)","https://www.law.cornell.edu/regulations/new-york/22-NYCRR-29.1"]]],
+["Being told to leave",[["Staying in a public building after a lawful order to leave is criminal trespass (up to 3 months). Leave and complain later.","N.Y. Penal Law §§140.05, 140.10",""]]]]}},
+R:{"Cannabis smell":"In New York the smell of cannabis can't be the reason to search you, except burnt-cannabis smell in an impaired-driving case.",
+"They ask for ID":"Drivers must show a license. Police may ask your name but New York has no penalty for not answering. Never give a false name: that's a crime.",
+"Sobriety tests":"Refusing the roadside screening in New York is a ticket. Refusing the test after arrest means losing your license for at least a year.",
+"They tell you to stop recording":"New York law gives you the right to record police and keep your phone, as long as you don't interfere. Not inside police stations.",
+"Detained or arrested":"Don't resist, even if the arrest seems unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after a lawful order to leave is trespass in NY. Leave and complain later."}};
+
+/* ---------- FLORIDA ---------- */
+U.fl=function(s){return 'https://www.flsenate.gov/Laws/Statutes/2026/'+s};
+STATES.FL={name:"Florida",abbr:"FL",
+warn:"Florida has a 25-foot buffer law: after a first responder warns you, staying within 25 feet to interfere or harass is a crime. Since Oct 2025, refusing a breath test after a DUI arrest is a crime even the first time.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Never use or threaten force against an arrest or detention, even one later found unlawful. Resisting without violence is up to 1 year; with violence it's a felony up to 5 years.","Fla. Stat. §§776.051, 843.02, 843.01",U.fl('843.01')],
+["Children: police must try to notify a parent. If a child says they don't want to talk until a parent arrives, questioning must stop.","Fla. Stat. §985.101",U.fl('985.101')],
+["Every agency must require officers to step in against excessive force, limit chokeholds and give medical aid.","Fla. Stat. §943.1735",U.fl('943.1735')],
+FEDSEC.write],
+complaint:function(cty){return cbox("Florida law (2024) shut down most city civilian review boards. File with the officer's own department (internal affairs).",{"Duval":"Jacksonville Sheriff's Office Internal Affairs"},cty,"Florida Highway Patrol: (850) 617-2305<br>Officer certification complaints (any agency): FDLE, (850) 410-8600, professionalcompliance@fdle.state.fl.us<br>ACLU of Florida: https://www.aclufl.org/publications/how-to-get-legal-help/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your license, registration and proof of insurance when asked. Insurance on your phone is fine, and showing it doesn't let the officer look at anything else on your phone.","Fla. Stat. §§322.15, 320.0605, 316.646",U.fl('316.646')],FEDSEC.out]],
+["Passengers",[["No Florida law says a passenger must give a name, but a federal court sided with a deputy who arrested a passenger for refusing. The law is unsettled. Never give a false name: that's a crime.","Johnson v. Nocco (11th Cir. 2024); Fla. Stat. §901.36",U.fl('901.36')]]],
+["Searches",[FEDSEC.noconsent,["Cannabis smell depends on where you are: in the Tampa Bay area (2nd DCA) and the 5th DCA, smell alone isn't enough; in Broward (4th DCA) it still is. Florida's Supreme Court hasn't decided yet.","Williams v. State (Fla. 2d DCA 2025); State v. Fortin (4th DCA 2024)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Roadside field tests (walk-and-turn, one-leg stand) are voluntary.","",""],
+["Refusing a breath or urine test after a DUI arrest is now a crime even the first time (up to 60 days), plus a 1-year license suspension. The officer must warn you first.","Fla. Stat. §316.1939",U.fl('316.1939')]]],
+["Recording",[["Florida requires everyone's consent to record private conversations, but on-duty police in public don't have that privacy, and the federal court for Florida protects recording police. Don't secretly record a phone call with an officer.","Fla. Stat. §934.03; Smith v. City of Cumming (11th Cir.)",U.fl('934.03')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers may break in only after announcing who they are and why and being refused.","Fla. Stat. §933.09",U.fl('933.09')],["A warrant can be served at night or on Sunday only if the judge expressly allowed it.","Fla. Stat. §§933.10, 933.101",U.fl('933.10')],["You get a copy of the warrant and a receipt for anything taken.","Fla. Stat. §933.11",U.fl('933.11')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Your name and ID",[["With reasonable suspicion, Florida police may briefly hold you to learn who you are. Refusing isn't a separate crime, but it can count toward a loitering charge. A false name is a crime.","Fla. Stat. §§901.151, 856.021, 901.36",U.fl('901.151')]]],
+["Stops and pat-downs",[FEDSEC.terry,["If you're not detained, ask \"Am I free to go?\" and leave.","Florida v. Bostick (1991)",L.aclu]]],
+["Recording and the 25-foot rule",[["You can record police in public. But after a first responder warns you, staying within 25 feet to interfere, threaten or harass is a crime (up to 60 days). Step back and keep filming.","Fla. Stat. §843.31",U.fl('843.31')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["A public board can't stop you from recording a meeting with a quiet device.","Fla. Stat. §286.011; Pinellas Co. School Bd. v. Suncam (2002)",U.fl('286.011')]]],
+["Courthouses",[["Each court circuit sets its own rules. Assume no recording in courtrooms; some circuits also ban it in hallways and confiscate devices.","Fla. R. Gen. Prac. & Jud. Admin. 2.450",""]]],
+["Being told to leave",[["Refusing to leave a building after the owner or an authorized person tells you to is trespass (up to 1 year if others are inside). Leave and complain later.","Fla. Stat. §810.08",U.fl('810.08')]]]]}},
+R:{"Cannabis smell":"In Florida it depends on the area: in some regions smell alone isn't enough to search, in others it is. You can still say no.",
+"They ask for ID":"Drivers must show a license. In Florida police with reasonable suspicion may hold you to learn who you are, and passengers who refused have been arrested. Never give a false name.",
+"Sobriety tests":"Roadside field tests are voluntary in Florida. Refusing the breath test after arrest is now a crime even the first time.",
+"They tell you to stop recording":"You can record police in public in Florida. If warned, move back 25 feet and keep filming.",
+"Detained or arrested":"Never resist, even if the arrest seems unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Refusing to leave after an authorized person tells you to is trespass in Florida. Leave and complain later."}};
+NAME2AB["West Virginia"]="WV";NAME2AB["New Jersey"]="NJ";NAME2AB["New York"]="NY";NAME2AB["Florida"]="FL";
+
+/* ---------- TEXAS ---------- */
+U.tx=function(code,ch,s){return 'https://statutes.capitol.texas.gov/Docs/'+code+'/htm/'+code+'.'+ch+'.htm#'+s};
+STATES.TX={name:"Texas",abbr:"TX",
+warn:"In Texas, courts still say the smell of marijuana alone is enough to search your car. Texas has no 25-foot buffer law right now (bills are filed for 2027).",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist. It's no defense that the arrest was unlawful. Resisting is a Class A misdemeanor (up to 1 year), a felony with a weapon. Running away is a separate crime (evading arrest).","Tex. Penal Code §§38.03, 38.04",U.tx('PE','38','38.03')],
+["A child's written statement counts in court only if a magistrate warned the child first, with no police in the room when it's signed.","Tex. Fam. Code §51.095",U.tx('FA','51','51.095')],
+["Officers must step in to stop another officer's excessive force and report it. Chokeholds are banned unless needed to prevent death or serious injury.","Tex. Code Crim. Proc. arts. 2B.0251, 2B.0252",U.tx('CR','2B','2B.0251')],
+["Every agency must give you its complaint phone, address and email with each ticket or warning. Complain fast: discipline can be limited to 180 days after the incident.","Tex. Code Crim. Proc. art. 2B.0053",U.tx('CR','2B','2B.0053')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department. Texas complaints against officers usually must be in writing and signed.",{"Harris":"Houston: Office of Policing Reform and Accountability, (832) 393-6772, COH_Policing_Reform@houstontx.gov","Dallas":"Dallas: Office of Community Police Oversight, (214) 671-8283, OCPO@dallas.gov","Travis":"Austin Police Oversight: (512) 972-2676, policeoversight@austintexas.gov","Bexar":"San Antonio PD Internal Affairs: 210-207-7365"},cty,"Texas DPS / state troopers: Office of Inspector General, (512) 424-5017, InspectorGeneral@dps.texas.gov<br>ACLU of Texas: 713-942-8146, acluinfo@aclutx.org");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry your license and show it when asked.","Tex. Transp. Code §521.025",U.tx('TN','521','521.025')],["Show proof of insurance when asked. A phone image from your insurer counts.","Tex. Transp. Code §601.053",U.tx('TN','601','601.053')],["If you can't show a license, you must give your name, address and date of birth.","Tex. Penal Code §38.02(b-1)",U.tx('PE','38','38.02')],FEDSEC.out]],
+["Passengers",[["A passenger doesn't have to give a name unless arrested. Giving a FALSE name once detained is a crime.","Tex. Penal Code §38.02",U.tx('PE','38','38.02')]]],
+["Searches",[FEDSEC.noconsent,["Texas appeals courts say the smell of marijuana alone is enough to search you and your car, even though hemp smells the same. Still say you don't consent.","State v. Broner; Texas appeals courts (2025)",""],["A drug dog pushing its nose into your open window is a search that needs probable cause.","State v. Organ (Tex. Crim. App. 2025)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["No Texas law requires roadside field tests or a handheld breath test before arrest.","",""],["After a DWI arrest, refusing breath or blood means a 180-day license suspension (2 years with a prior), the refusal can be used in court, and police can get a warrant for blood.","Tex. Transp. Code §§724.015, 724.035",U.tx('TN','724','724.035')]]],
+["Recording",[["Texas is a one-party consent state. The federal appeals court for Texas recognizes a right to record police, with reasonable limits.","Tex. Penal Code §16.02(c)(4); Turner v. Driver (5th Cir. 2017)",U.tx('PE','16','16.02')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["To break in for a felony arrest, officers must first announce who they are and why and be refused.","Tex. Code Crim. Proc. art. 15.25",U.tx('CR','15','15.25')],["With a search warrant, they must give you a copy and a signed list of anything taken. Texas has no nighttime limit.","Tex. Code Crim. Proc. arts. 18.06, 18.07",U.tx('CR','18','18.06')],["With an arrest warrant, they must show it to you as soon as possible if you ask.","Tex. Code Crim. Proc. art. 15.26",U.tx('CR','15','15.26')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Refusing your name is a crime only after a lawful ARREST. Giving a false name once you're detained is a crime. Before arrest, stay silent instead of lying.","Tex. Penal Code §38.02",U.tx('PE','38','38.02')]]],
+["Recording police",[["You can record police. Interfering with an officer is a crime, but not if all you did was speak.","Tex. Penal Code §38.15; Turner v. Driver (5th Cir. 2017)",U.tx('PE','38','38.15')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Anyone attending an open meeting may record all or part of it. The board can set reasonable rules only.","Tex. Gov't Code §551.023",U.tx('GV','551','551.023')]]],
+["Courthouses",[["No photos or recording in court without the judge's OK. Rules for hallways vary by county.","Tex. R. Civ. P. 18c",""]]],
+["Being told to leave",[["Staying after you're told to leave is criminal trespass (usually up to 180 days). Leave and complain later.","Tex. Penal Code §30.05",U.tx('PE','30','30.05')]]]]}},
+R:{"Cannabis smell":"Texas courts say the smell of marijuana alone can justify a search. Still say you don't consent.",
+"They ask for ID":"Drivers must show a license. Otherwise in Texas you only have to give your name after a lawful arrest. Never give a false name.",
+"Sobriety tests":"Roadside tests aren't required by Texas law. Refusing breath or blood after a DWI arrest means a 180-day suspension or more.",
+"They tell you to stop recording":"Texas is one-party consent and you can record police. Don't physically interfere.",
+"Detained or arrested":"Don't resist or run, even if the arrest is unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after you're told to leave is trespass in Texas. Leave and complain later."}};
+NAME2AB["Texas"]="TX";
+
 var CUR=STATES.MD, R_MD=R;
 function buildR(st){ if(!st.R) return R_MD; return R_MD.map(function(r){var o=st.R[r[1]]; if(!o) return (/Md\./.test(r[5]))?[r[0],r[1],r[2],r[3],r[4].replace(/ in Maryland/g,''),'','']:r; return [r[0],r[1],r[2],r[3],o,'',''];}).filter(Boolean);}
 
