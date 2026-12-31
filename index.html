@@ -61,6 +61,7 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 <small>The Police App · Maryland</small>
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
+<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. We started in Maryland and we're always adding states: DC, Virginia, Pennsylvania, Delaware and West Virginia are next, then the rest of the country, so Po Po works wherever you go.</div>
 <div id="loc">Finding your location…</div>
 </header>
 
@@ -386,7 +387,7 @@ mic.onclick=function(){
 var notMD=false, locEl=document.getElementById('loc');
 function setLoc(state,cty){
  county=cty||""; notMD=!!state && state!=='Maryland';
- locEl.innerHTML= state ? 'You are in <b>'+(cty?cty+', ':'')+state+'</b>'+(notMD?'. This app covers Maryland so far.':'') : 'Showing Maryland rules.';
+ locEl.innerHTML= state ? 'You are in <b>'+(cty?cty+', ':'')+state+'</b>'+(notMD?'. Your state is coming soon. Until then, the basic rights below (stay silent, ask for a lawyer, refuse searches) apply everywhere, but the Maryland-specific rules may not apply where you are.':'') : 'Showing Maryland rules.';
  complain();
 }
 if(navigator.geolocation){
