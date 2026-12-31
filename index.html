@@ -60,14 +60,14 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 </style></head><body><div class="wrap">
 
 <header>
-<small>The Police App · 17 states + DC · federal rights everywhere</small>
+<small>The Police App · 23 states + DC · federal rights everywhere</small>
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
-<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, California, Delaware, Florida, Georgia, Illinois, Massachusetts, Michigan, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Texas, Virginia and West Virginia. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
+<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Arizona, California, Delaware, Florida, Georgia, Illinois, Indiana, Massachusetts, Michigan, Missouri, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Tennessee, Texas, Virginia, Washington, West Virginia and Wisconsin. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
 <div id="checked" style="font-size:13px;line-height:1.4;background:#26301F;color:#fff;border-radius:8px;padding:8px 10px;margin:8px 0">✅ We're constantly checking and updating these laws. Last checked: <b>December 31, 2026</b>. Every state gets a full re-check every 2 weeks.</div>
 <button class="btn" id="newsbtn" style="width:100%;margin:4px 0 8px">🆕 Laws that changed in your area (last 60 days)</button>
 <div id="loc">Finding your location…</div>
-<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="CA">California</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="IL">Illinois</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="TX">Texas</option><option value="VA">Virginia</option><option value="WV">West Virginia</option><option value="US">Another state (federal rights)</option></select></div>
+<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="AZ">Arizona</option><option value="CA">California</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MO">Missouri</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="US">Another state (federal rights)</option></select></div>
 </header>
 
 <button class="mic" id="mic">🎙️ Police are here</button>
@@ -247,6 +247,9 @@ complain();
 
 var LASTCHECK='2026-12-31';
 var NEWS={
+AZ:[{d:'2026-12-31',sec:'building',k:'new',t:"Starting Jan 1, 2027: new Arizona court rules require a judge's permission to record any court proceeding. (Details not yet checked against the final rule text.)",c:"Ariz. Sup. Ct. Rules 122.1, 122.2",u:"https://www.azcourts.gov/newsandinfo/Cameras-in-Court"}],
+WA:[{d:'2026-12-08',sec:'walk',k:'court',t:"The U.S. Justice Department sued Washington over its new officer mask ban. The state law is still in force; no court has blocked it yet, but whether it applies to federal agents is in dispute.",c:"U.S. v. Washington, No. 2:26-cv-00543 (E.D. Wash., filed Dec. 8, 2026); RCW 10.116.052",u:"https://app.leg.wa.gov/RCW/default.aspx?cite=10.116.052"}],
+TN:[{d:'2026-12-14',sec:'walk',k:'court',t:"A federal court dismissed a news group's challenge to Tennessee's 25-foot buffer law, so it stays in force. A separate ACLU challenge is still pending.",c:"Gannett v. Long (dismissed Dec. 14, 2026); Tenn. Code 39-16-612",u:""}],
 CA:[{d:'2026-11-17',sec:'walk',k:'court',t:"A federal court blocked California's officer mask ban and ID-display law from being enforced against FEDERAL officers. They still apply to local police, and a new law extends the mask ban to state officers like CHP.",c:"U.S. v. California (E.D. Cal. Nov. 17, 2026); SB 1004 (2026)",u:""}],
 MA:[{d:'2026-11-30',sec:'car',k:'court',t:"An appeals court added another reason police can order you out of the car: when the car is lawfully being towed. (From a law-firm summary; not yet checked against the opinion.)",c:"Commonwealth v. Young (Mass. App. Ct. Nov. 30, 2026)",u:""}],
 IL:[{d:'2026-12-31',sec:'building',k:'new',t:"Starting Jan 1, 2027: it's illegal to record or livestream someone you know is a crime victim or witness inside an Illinois courthouse without permission from them, the judge or courthouse security.",c:"Ill. SB 4038 (2026)",u:"https://ilga.gov/Legislation/PublicActs/View/104-0750"}],
@@ -849,6 +852,224 @@ R:{"Cannabis smell":"Texas courts say the smell of marijuana alone can justify a
 "Detained or arrested":"Don't resist or run, even if the arrest is unlawful. Ask for a lawyer and stop talking.",
 "Told to leave a building":"Staying after you're told to leave is trespass in Texas. Leave and complain later."}};
 NAME2AB["Texas"]="TX";
+/* ---------- ARIZONA ---------- */
+U.az=function(t,s){return 'https://www.azleg.gov/ars/'+t+'/'+s+'.htm'};
+STATES.AZ={name:"Arizona",abbr:"AZ",
+warn:"Arizona has a stop-and-identify law: if lawfully detained and told refusing is unlawful, you must give your true full name. Arizona's 8-foot recording law is blocked by a federal court.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Never resist, even an unlawful arrest: Arizona law says force isn't justified either way. Resisting with force is a felony; passive resisting is up to 6 months.","A.R.S. 13-2508, 13-404",U.az('13','02508')],
+["Children in custody must get Miranda warnings in words a child understands before questioning, and police must try to notify a parent.","A.R.S. 8-303",U.az('8','00303')],
+["Lying to police to mislead them is a crime (up to 6 months).","A.R.S. 13-2907.01",U.az('13','02907-01')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department.",{"Maricopa":"Phoenix Office of Accountability and Transparency: 602-262-6287, oat@phoenix.gov","Pima":"Tucson Police Office of Professional Standards: (520) 791-4426. Independent Police Auditor: (520) 837-4003"},cty,"Arizona DPS Internal Affairs: 602-223-2467, https://www.azdps.gov/complaint<br>ACLU of Arizona (online requests only): https://www.acluaz.org/en/resources/requesting-legal-assistance-aclu-arizona");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Stop when signaled. Show your license on demand (Arizona's digital license is legal, but carry the card too). Registration and insurance can be shown on your phone, and that isn't consent to search it.","A.R.S. 28-1595, 28-3169, 28-2158, 28-4135",U.az('28','04135')],FEDSEC.out]],
+["Passengers",[["A passenger must show ID only if suspected of a traffic violation. Otherwise, only the name rule for lawful detentions applies.","A.R.S. 28-1595(C), 13-2412",U.az('28','01595')]]],
+["Searches",[FEDSEC.noconsent,["By law, cannabis smell alone isn't reasonable suspicion of a crime, except in a DUI investigation. Whether it's enough to search the car is unsettled in the courts.","A.R.S. 36-2852",U.az('36','02852')],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["The officer may request a roadside breath test; the law sets no penalty for refusing. Refusing after arrest: 12-month suspension (2 years for a repeat). Anything short of a clear yes counts as refusal.","A.R.S. 28-1322, 28-1321",U.az('28','01321')]]],
+["Recording",[["Arizona is one-party consent. You can record your stop. The law that tried to ban recording within 8 feet of police is blocked by a federal court.","A.R.S. 13-3005; Ariz. Broadcasters v. Mayes (D. Ariz. 2023)",U.az('13','03005')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers must announce and be refused or ignored, unless a judge allowed no-knock entry or there's real danger.","A.R.S. 13-3916",U.az('13','03916')],["Between 10 PM and 6:30 AM, a warrant can be served only if the judge allowed it. You get an itemized receipt for anything taken.","A.R.S. 13-3917, 13-3919",U.az('13','03917')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["If police lawfully detain you on suspicion of a crime and tell you refusing is unlawful, you must give your true full name. Nothing else. Refusing is up to 4 months.","A.R.S. 13-2412",U.az('13','02412')]]],
+["Recording police",[["You have a clearly established right to record police in public. Obey lawful orders to step back. Arizona has no enforceable buffer law.","Askins v. DHS (9th Cir. 2018); Ariz. Broadcasters v. Mayes (D. Ariz. 2023)",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Anyone may record public meetings by audio or video if they don't interfere.","A.R.S. 38-431.01(G)",U.az('38','00431-01')]]],
+["Courthouses",[["Starting Jan 1, 2027, you need a judge's permission to record any court proceeding. Don't record people in hallways without their consent.","Ariz. Sup. Ct. Rules 122.1, 122.2",'https://www.azcourts.gov/newsandinfo/Cameras-in-Court']]],
+["Being told to leave",[["Staying after a reasonable request to leave is trespass (up to 30 days; more in a building). Leave and complain later.","A.R.S. 13-1502, 13-1503",U.az('13','01502')]]]]}},
+R:{"Cannabis smell":"By Arizona law, cannabis smell alone isn't reasonable suspicion (except DUI). Say you don't consent.",
+"They ask for ID":"Drivers must show a license. If lawfully detained in Arizona and warned, you must give your true full name. Nothing more.",
+"Sobriety tests":"No penalty in Arizona law for refusing the roadside breath test. Refusing after arrest means a 12-month suspension.",
+"They tell you to stop recording":"You can record police in Arizona; the 8-foot rule is blocked. Obey lawful orders to step back.",
+"Detained or arrested":"Don't resist, even if it's unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being asked to leave is trespass in Arizona. Leave and complain later."}};
+NAME2AB["Arizona"]="AZ";
+
+/* ---------- MISSOURI ---------- */
+U.mo=function(s){return 'https://revisor.mo.gov/main/OneSection.aspx?section='+s};
+STATES.MO={name:"Missouri",abbr:"MO",
+warn:"Missouri has a 20-foot buffer law: after a verbal warning, don't approach a first responder within 20 feet. You can still watch and record. Unlawful arrest is no defense to resisting.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist or flee any arrest, stop or detention, even an unlawful one. It's up to 1 year, or a felony (up to 4 years) in some cases.","RSMo 575.150",U.mo('575.150')],
+["Children in custody must be told, out loud and in writing, they can stay silent, have a parent present and have a free lawyer, and can stop talking any time.","RSMo 211.059",U.mo('211.059')],
+["Chokeholds that restrict breathing are banned except in defense against serious injury or death.","RSMo 590.805",U.mo('590.805')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department.",{"St. Louis":"St. Louis police complaints now go to SLMPD Internal Affairs (the Civilian Oversight Board no longer reviews police cases).","Jackson":"Kansas City Office of Community Complaints: 816-889-6640, communitycomplaints@kcpd.org (file within 180 days)"},cty,"Highway Patrol Professional Standards: (573) 751-8801, psdmail@mshp.dps.mo.gov<br>ACLU of Missouri intake: (314) 652-3111");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Carry and show your license when asked. Insurance can be shown on your phone, and that isn't consent to look at anything else.","RSMo 302.181, 303.024",U.mo('303.024')],FEDSEC.out]],
+["Passengers",[["No Missouri law makes a passenger give ID at a traffic stop (Kansas City has a special rule, see Out in public).","",""]]],
+["Searches",[FEDSEC.noconsent,["Missouri's Constitution says cannabis smell, or a legal amount, isn't even reasonable suspicion of a crime, except in impaired-driving investigations.","Mo. Const. art. XIV §2.10(10)",'https://revisor.mo.gov/main/OneSection.aspx?section=XIV+++2&constit=y'],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["The roadside breath test isn't part of implied consent. Refusing the test after arrest: 1-year revocation, and the refusal can be used against you. You get 20 minutes to try to reach a lawyer first.","RSMo 577.021, 577.041, 302.574",U.mo('577.041')]]],
+["Recording",[["Ordinary video of your own stop isn't a crime in Missouri. The federal appeals court here hasn't clearly protected recording police, so stay calm and don't interfere.","RSMo 542.402",U.mo('542.402')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["A warrant must be signed by a judge and used within 10 days. Night searches only if daytime isn't practical. You get a copy of the warrant and a receipt for anything taken.","RSMo 542.276, 542.291",U.mo('542.291')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["No general statewide stop-and-identify law. In Kansas City, police may demand your name and address if they reasonably suspect you of a crime.","RSMo 84.710.2",U.mo('84.710')]]],
+["Recording and the 20-foot rule",[["You can watch and record. But if a first responder warns you not to approach, coming within 20 feet to interfere, threaten or harass is a crime.","RSMo 574.207",U.mo('574.207')]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Public bodies must allow audio and video recording of open meetings.","RSMo 610.020",U.mo('610.020')]]],
+["Courthouses",[["No recording in a courtroom or clerk's office without the judge's OK.","Mo. Court Operating Rule 16",'https://www.courts.mo.gov/page.jsp?id=200636&up=1473']]],
+["Being told to leave",[["Knowingly staying in a building unlawfully is trespass (up to 6 months). Leave and complain later.","RSMo 569.140",U.mo('569.140')]]]]}},
+R:{"Cannabis smell":"Missouri's Constitution says cannabis smell isn't even reasonable suspicion, except in impaired-driving cases.",
+"They ask for ID":"Drivers must show a license. No general Missouri ID law for others, but Kansas City police can demand your name if they suspect a crime.",
+"Sobriety tests":"Refusing the test after arrest in Missouri means a 1-year revocation and can be used against you.",
+"They tell you to stop recording":"You can record in Missouri, but stay 20 feet back if a first responder warns you.",
+"Detained or arrested":"Don't resist or run, even if it's unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying unlawfully after being told to leave is trespass in Missouri. Leave and complain later."}};
+NAME2AB["Missouri"]="MO";
+
+/* ---------- WASHINGTON ---------- */
+U.wa=function(s){return 'https://app.leg.wa.gov/RCW/default.aspx?cite='+s};
+STATES.WA={name:"Washington",abbr:"WA",
+warn:"Washington gives you more protection than federal law: no pretext stops, no warrantless car searches just on probable cause, and police must tell you that you can refuse a home search.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't use force even against an unlawful arrest unless you face serious injury. Resisting arrest is a misdemeanor (up to 90 days).","RCW 9A.76.040; State v. Valentine (1997)",U.wa('9A.76.040')],
+["Under 18: before a child waives rights, police must give them access to a lawyer. This can't be waived.","RCW 13.40.740",U.wa('13.40.740')],
+["Chokeholds, neck restraints and hog-tying are banned. Officers must step in to stop excessive force and report it.","RCW 10.116.020, 10.116.022, 10.93.190",U.wa('10.93.190')],
+["Officers must show a name or ID on their uniform. Since March 2026, officers can't wear masks that hide who they are (whether this applies to federal agents is in court).","RCW 10.116.050, 10.116.052",U.wa('10.116.052')],
+["Giving a false name or false statement to police is a crime (up to 364 days).","RCW 9A.76.175",U.wa('9A.76.175')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department.",{"King":"Seattle Office of Police Accountability: (206) 684-8797, opa@seattle.gov","Spokane":"Spokane Office of Police Ombuds: 509-625-6742, opo@spokanecity.org","Pierce":"Tacoma Police Internal Affairs: (253) 591-5283, TPD-IA@tacoma.gov"},cty,"Washington State Patrol: (360) 704-4220, opsmail@wsp.wa.gov<br>WA Attorney General: https://www.atg.wa.gov/have-civil-rights-complaint<br>ACLU of Washington: 206-624-2180 (Tue to Thu, 10 AM to 1 PM), https://www.aclu-wa.org/get-help/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the officer needs",[["Washington bans pretext stops: the real reason has to be the violation, not an excuse to investigate something else.","State v. Ladson (1999); State v. Arreola (2012)",""]]],
+["What the driver must do",[["Stop, give your name and address, and show your physical license. Registration and insurance can be on your phone; the officer may only look at that.","RCW 46.61.021, 46.20.017, 46.30.020, 46.16A.180",U.wa('46.61.021')],FEDSEC.out]],
+["Passengers",[["Police can't ask a passenger for ID to investigate without a separate reason about that passenger.","State v. Rankin (2004)",""]]],
+["Searches",[FEDSEC.noconsent,["Washington has no automobile exception: probable cause alone doesn't let police search your car without a warrant. Cannabis smell may help them get a warrant.","State v. Snapp (2012); State v. Tibbles (2010)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["The roadside breath test is voluntary. Refusing the breath test after arrest: license revoked at least 1 year, and the refusal can be used at trial.","RCW 46.20.308, 46.61.517",U.wa('46.20.308')]]],
+["Recording",[["Washington needs everyone's consent to record PRIVATE talks, but police doing their jobs aren't private. Record openly.","RCW 9.73.030; State v. Flora (1992)",U.wa('9.73.030')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,["If police come to ask to search your home, they must first tell you that you can refuse, limit the search, or take back your consent any time.","State v. Ferrier (1998)",""],FEDSEC.randolph]],
+["If they say they have a warrant",[["Police must announce themselves and be refused before forcing entry. No-knock warrants are banned. You get a copy and a receipt.","RCW 10.31.040; CrR 2.3",U.wa('10.31.040')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Washington has no stop-and-identify law for people on foot. Refusing your name can't be the basis of arrest. Never give a false name.","State v. White (1982); RCW 9A.76.175",U.wa('9A.76.175')]]],
+["Recording police",[["You can record police in public. Washington has no buffer law.","Askins v. DHS (9th Cir. 2018); State v. Flora (1992)",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["You may record public meetings if you don't disrupt them.","RCW 42.30.040; AGO 1998 No. 15",U.wa('42.30.040')]]],
+["Courthouses",[["Recording in a courtroom needs the judge's express permission. Many courts ban it in hallways too.","Wash. GR 16",'https://www.courts.wa.gov/court_rules/pdf/GR/GA_GR_16_00_00.pdf']]],
+["Being told to leave",[["Staying unlawfully in a building is trespass (up to 364 days). It's a defense if the place was open to the public and you followed lawful conditions. Leave and complain later.","RCW 9A.52.070, 9A.52.090",U.wa('9A.52.070')]]]]}},
+R:{"Cannabis smell":"In Washington police can't search your car without a warrant just because of a smell.",
+"They ask for ID":"Drivers must give name, address and license. Passengers and people walking in Washington don't have to. Never give a false name.",
+"Sobriety tests":"The roadside breath test is voluntary in Washington. Refusing after arrest means at least a 1-year revocation.",
+"They tell you to stop recording":"You can openly record police doing their jobs in Washington.",
+"Detained or arrested":"Don't resist, even if it's unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying unlawfully is trespass in Washington. Leave and complain later."}};
+NAME2AB["Washington"]="WA";
+
+/* ---------- TENNESSEE ---------- */
+STATES.TN={name:"Tennessee",abbr:"TN",
+warn:"Tennessee has a 25-foot buffer law: after an officer tells you to stop or back up, don't come within 25 feet during a stop, crime-scene investigation or emergency. You can still record from farther away.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist: an unlawful arrest is no defense except self-defense. Resisting is up to 6 months, more with a weapon.","Tenn. Code 39-16-602",'https://www.tncourts.gov/sites/default/files/e2019-1605-cca_austin_forkpa_unsigned_opinion.pdf'],
+["Chokeholds are banned unless deadly force is justified. Officers must step in to stop excessive force and report it.","Tenn. Code 38-3-121, 38-8-128 (Pub. Ch. 489, 2021)",'https://publications.tnsosfiles.com/acts/112/pub/pc0489.pdf'],
+["Children: questioning in custody at a police facility must be recorded, and police must notify a parent. A parent doesn't have to be present.","Tenn. Code 37-1-126(d), 37-1-115",""],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department. City review boards forward complaints to police internal affairs.",{"Davidson":"Nashville Community Review Board: 615-880-1800, 24-hour line 615-880-1801","Shelby":"Memphis: first file with Police Inspectional Services, (901) 576-2966, then CLERB: 901-636-6840"},cty,"Tennessee Highway Patrol: (877) 459-3038, opa.complaints@tn.gov<br>ACLU of Tennessee (online only): https://www.aclu-tn.org/request-legal-assistance/");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Show your physical license and registration. Insurance can be on your phone, and that isn't consent to search it.","Tenn. Code 55-50-351, 55-12-139",'https://publications.tnsosfiles.com/acts/108/pub/pc0327.pdf'],FEDSEC.out]],
+["Passengers",[["Police may ask a passenger's name only with reasonable suspicion. Refusing isn't a crime; a false name is.","Tenn. Code 39-16-611",'https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=HB0055&GA=114']]],
+["Searches",[FEDSEC.noconsent,["In Tennessee, marijuana smell is one factor among others for probable cause. Legal hemp makes it less reliable, but courts haven't said smell alone is never enough.","State v. Green (Tenn. 2024); State v. Bishop (Tenn. 2026)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Roadside tests are voluntary. Refusing the test after a DUI arrest: 1 year without a license (18 months for some blood-test refusals), and it counts even if they get your blood by warrant.","Tenn. Code 55-10-406, 55-10-407",""]]],
+["Recording",[["Tennessee is one-party consent. The federal appeals court here hasn't clearly protected recording police, so stay calm and keep your distance.","Tenn. Code 39-13-601",""]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["No-knock warrants are banned in Tennessee. You get a copy of the warrant and a receipt for anything taken.","Tenn. Code 40-6-105(b); Tenn. R. Crim. P. 41",'https://publications.tnsosfiles.com/acts/112/pub/pc0489.pdf']]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Police can ask your name if they reasonably suspect you. Refusing isn't a crime, and not having an ID card isn't either. Giving a false name once detained is.","Tenn. Code 39-16-611 (2025)",'https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=HB0055&GA=114']]],
+["Recording and the 25-foot rule",[["After an officer orders you to stop or back up, coming within 25 feet during a traffic stop, crime-scene investigation or emergency is a crime (up to 6 months). Back up and keep filming.","Tenn. Code 39-16-612 (2025)",'https://publications.tnsosfiles.com/acts/114/pub/pc0409.pdf']]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Courthouses",[["Don't record in court without the judge's permission.","Tenn. Sup. Ct. Rule 30",'https://tncourts.gov/media/media-coverage-rules']]],
+["Public meetings",[["Public meetings must be open. Recording is common, but the body can set reasonable rules.","Tenn. Code 8-44-101",""]]],
+["Being told to leave",[["Not leaving immediately when asked can be trespass. Leave and complain later.","Tenn. Code 39-14-405",""]]]]}},
+R:{"Cannabis smell":"In Tennessee smell is one factor among others. Say you don't consent.",
+"They ask for ID":"Drivers must show a license. Others in Tennessee can refuse their name, but a false name is a crime.",
+"Sobriety tests":"Roadside tests are voluntary in Tennessee. Refusing after arrest means at least 1 year without a license.",
+"They tell you to stop recording":"If an officer tells you to back up in Tennessee, stay 25 feet away and keep filming.",
+"Detained or arrested":"Don't resist, even if it's unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Leave immediately when asked in Tennessee, then complain later."}};
+NAME2AB["Tennessee"]="TN";
+
+/* ---------- INDIANA ---------- */
+U.in=function(t,s){return 'https://iga.in.gov/laws/2026/ic/titles/'+t+'#'+s};
+STATES.IN={name:"Indiana",abbr:"IN",
+warn:"Indiana has a 25-foot rule: if an officer orders you to stop approaching, don't come within 25 feet. You can stay where you are and keep recording. Cannabis smell can still justify a car search here.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["If you're in custody and police ask to search your home or car, you have the right to talk to a lawyer before deciding. This is an Indiana-only protection.","Pirtle v. State (Ind. 1975)",""],
+["Don't forcibly resist or flee. It's up to 1 year, a felony with a vehicle or injury.","IC 35-44.1-3-1",U.in('35','35-44.1-3-1')],
+["Children: rights can be waived only by a lawyer or a parent after real consultation. Confessions after police lie to a child about evidence or leniency are thrown out.","IC 31-32-5-1; IC 31-30.5-1-6",U.in('31','31-32-5-1')],
+["Giving a false name to police can be charged as false informing.","IC 35-44.1-2-3",U.in('35','35-44.1-2-3')],
+FEDSEC.write],
+complaint:function(cty){return cbox("File with the officer's department. Since July 2026, city oversight boards can only advise.",{"Marion":"Indianapolis Citizens' Police Complaint Office: 317-327-3440, cpco@indy.gov","St. Joseph":"South Bend Community Police Review Office: 574-235-9355, cprb@southbendin.gov"},cty,"Indiana State Police: 317-232-8248, ISPInternalInvestigations@isp.in.gov<br>ACLU of Indiana: 317-635-4059, www.aclu-in.org/get-legal-help");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["If stopped for an infraction, refusing to give your name, address, birth date or license is a crime. Carry the physical license: no digital license yet.","IC 34-28-5-3.5",U.in('34','34-28-5-3.5')],FEDSEC.out]],
+["Searches",[FEDSEC.noconsent,["Indiana courts still say marijuana smell can justify a car search, even with legal hemp.","Moore v. State (Ind. App. 2023); Akins v. State (Ind. App. 2026)",""],["If you're in custody, you can ask for a lawyer before agreeing to a search.","Pirtle v. State (Ind. 1975)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["You can refuse the roadside breath test in a routine stop. Refusing the certified test after arrest: 1-year suspension (2 with a prior OWI), and it can be used in court.","IC 9-30-6-9",U.in('9','9-30-6-9')]]],
+["Recording",[["The federal appeals court for Indiana protects recording police in public. Indiana's wiretap law doesn't cover in-person talk.","ACLU v. Alvarez (7th Cir. 2012); Nicodemus v. South Bend (7th Cir. 2025)",""]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Police must knock and announce before breaking in, unless there's a real emergency. Warrants must be served within 10 days.","IC 35-33-5-7",U.in('35','35-33-5-7')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["You must give name, address and birth date only when stopped for an infraction or ordinance violation. Never give a false name.","IC 34-28-5-3.5; IC 35-44.1-2-3",U.in('34','34-28-5-3.5')]]],
+["Recording and the 25-foot rule",[["If an officer orders you to stop approaching, coming within 25 feet is a crime (up to 60 days). You don't have to back away: stop where you are and keep recording.","IC 35-44.1-2-14, -15; Nicodemus v. South Bend (7th Cir. 2025)",U.in('35','35-44.1-2-15')],["Refusing an officer's request to leave an emergency or arrest scene is a separate crime.","IC 35-44.1-4-1.5",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Meetings must be open so the public can observe and record them.","IC 5-14-1.5-3; Berry v. Peoples Broadcasting (1989)",U.in('5','5-14-1.5-3')]]],
+["Courthouses",[["Cameras are banned unless a judge allows them, and only for news media.","Ind. Code of Judicial Conduct Rule 2.17",""]]],
+["Being told to leave",[["Refusing to leave after being asked by the owner or an officer for them is trespass (up to 1 year). Leave and complain later.","IC 35-43-2-2",U.in('35','35-43-2-2')]]]]}},
+R:{"Cannabis smell":"Indiana courts still say marijuana smell can justify a car search. Say you don't consent anyway.",
+"They ask for ID":"If stopped for an infraction in Indiana, you must give name, address and birth date. Never give a false name.",
+"Sobriety tests":"You can refuse the roadside breath test in a routine Indiana stop. Refusing after arrest means a 1-year suspension.",
+"They tell you to stop recording":"Keep recording in Indiana. If ordered to stop approaching, stay where you are, outside 25 feet.",
+"Detained or arrested":"Don't resist. If in custody and asked to consent to a search, ask for a lawyer first.",
+"Told to leave a building":"Refusing to leave when asked is trespass in Indiana. Leave and complain later."}};
+NAME2AB["Indiana"]="IN";
+
+/* ---------- WISCONSIN ---------- */
+U.wi=function(s){return 'https://docs.legis.wisconsin.gov/document/statutes/'+s};
+STATES.WI={name:"Wisconsin",abbr:"WI",
+warn:"In Wisconsin, the smell of marijuana can still justify a search (the state Supreme Court may change this in 2027). Police may ask your name, and refusing isn't a crime, but a false name is.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't physically resist, even an unlawful arrest. Fight it in court. Resisting or obstructing is a misdemeanor (up to 9 months), a felony if an officer is hurt.","Wis. Stat. 946.41; State v. Hobson (1998)",U.wi('946.41')],
+["Children: police must record custodial questioning of a child at a detention place, and elsewhere when they can.","Wis. Stat. 938.195",U.wi('938.195')],
+["Officers must step in to stop excessive force and report it. Chokeholds are allowed only in life-threatening situations or self-defense. Ask any agency for its use-of-force policy: they must give it free within 3 business days.","Wis. Stat. 175.44, 66.0511",U.wi('175.44')],
+FEDSEC.write],
+complaint:function(cty){return cbox("Every Wisconsin police agency must publish how to file a complaint. File with the officer's department.",{"Milwaukee":"Milwaukee Fire and Police Commission: (414) 286-5000, fpc@milwaukee.gov, https://city.milwaukee.gov/fpc/Complaints","Dane":"Madison Independent Police Monitor: 608-261-7161, oim@cityofmadison.com"},cty,"Wisconsin State Patrol: contact the region post commander. Headquarters: 1-844-847-1234<br>ACLU of Wisconsin (online only): https://www.aclu-wi.org/get-legal-help");},
+D:{car:{t:"Pulled over",say:SAYCAR,sections:[
+["What the driver must do",[["Stop when safe. Carry and show your physical license (Wisconsin has no digital license). Insurance proof can be on your phone; the officer can't look at anything else on it. Ordinary cars don't need the registration card inside.","Wis. Stat. 343.18, 344.62",U.wi('344.62')],["Police can't stop you only to check insurance.","Wis. Stat. 344.65",U.wi('344.65')],FEDSEC.out]],
+["Passengers",[["No law makes passengers show ID. If police suspect you of a crime they may ask your name; staying silent isn't obstruction. A false name is.","Wis. Stat. 968.24, 946.41; Henes v. Morrissey (1995)",U.wi('968.24')]]],
+["Searches",[FEDSEC.noconsent,["Wisconsin courts still say marijuana smell can justify a search. The state Supreme Court is reviewing this in State v. McAfee (ruling expected 2027).","State v. Secrist (1999); State v. Moore (2023 WI 50)",""],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Since 2026, officers can ask for a roadside breath or saliva test. No penalty for refusing, though it can count toward arrest. Refusing the test after arrest: license revoked 1 year (doubled with a child under 16 in the car). You have 10 days to ask for a hearing.","Wis. Stat. 343.303, 343.305",U.wi('343.305')]]],
+["Recording",[["Wisconsin is one-party consent, so you can record your own stop.","Wis. Stat. 968.31",U.wi('968.31')]]]]},
+door:{t:"Police at my door",say:SAYDOOR,sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Police must knock and announce unless they have specific reasons it's dangerous or pointless. Wisconsin has no no-knock ban.","Richards v. Wisconsin (1997)",""],["A warrant must be used within 5 days. Police file a list of what they took with the court within 48 hours; the clerk must give you a copy if you ask.","Wis. Stat. 968.15, 968.17",U.wi('968.17')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:SAYWALK,sections:[
+["Stops and pat-downs",[FEDSEC.terry]],
+["Your name and ID",[["Police may ask your name and address if they suspect a crime, but refusing isn't a crime. A false name is obstruction.","Wis. Stat. 968.24, 946.41",U.wi('968.24')]]],
+["Recording police",[["You can openly record police in public. Wisconsin has no buffer law. Obey lawful orders to step back.","ACLU v. Alvarez (7th Cir. 2012)",""]]]]},
+building:{t:"In a public building",say:SAYBLD,sections:[
+["Public meetings",[["Government bodies must make a reasonable effort to let you record open meetings, if you don't disrupt them.","Wis. Stat. 19.90",U.wi('19.90')]]],
+["Courthouses",[["Recording in court is controlled by the judge. Ask the bailiff or check posted rules first.","Wis. SCR ch. 61",'https://www.wicourts.gov/sc/rules/chap61.pdf']]],
+["Being told to leave",[["Staying after being told to leave is trespass (a fine). Leave and complain later.","Wis. Stat. 943.13",U.wi('943.13')]]]]}},
+R:{"Cannabis smell":"Wisconsin courts still say smell can justify a search, though that may change in 2027. Say you don't consent.",
+"They ask for ID":"Drivers must show a license. Others in Wisconsin can refuse their name, but a false name is a crime.",
+"Sobriety tests":"No penalty for refusing Wisconsin's roadside breath or saliva test. Refusing after arrest means a 1-year revocation.",
+"They tell you to stop recording":"You can openly record police in Wisconsin. Obey lawful orders to step back.",
+"Detained or arrested":"Don't resist, even if it's unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after being told to leave is trespass in Wisconsin. Leave and complain later."}};
+NAME2AB["Wisconsin"]="WI";
+
 /* ---------- CALIFORNIA ---------- */
 U.ca=function(code,s){return 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode='+code+'&sectionNum='+s};
 STATES.CA={name:"California",abbr:"CA",
