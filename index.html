@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Po Po, The Police App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#EAE0CC;color:#121212;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+header{background:#121212;color:#fff;border-radius:18px;padding:20px;border-bottom:6px solid #FFD400}
+header small{color:#FFD400;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05;margin:6px 0 8px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;margin:0 0 8px;color:#6E3B24}
+h3{margin:14px 0 6px;font-size:16px;color:#26301F}
+#loc{font-size:14px;opacity:.9}
+#loc b{color:#FFD400}
+.mic{display:block;width:100%;margin:16px 0 6px;padding:22px 16px;border:0;border-radius:18px;background:#FFD400;color:#121212;font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 0 #6E3B24}
+.mic.on{background:#6E3B24;color:#fff;box-shadow:0 4px 0 #121212}
+.hint{font-size:13px;text-align:center;color:#6E3B24;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border:0;border-radius:14px;background:#26301F;color:#fff;padding:18px 10px;font-weight:700;font-size:15px;cursor:pointer;min-height:84px}
+.cat span{display:block;font-size:26px;margin-bottom:4px}
+.cat.active{background:#121212;outline:3px solid #FFD400}
+.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.say{background:#121212;color:#fff;border-radius:12px;padding:12px 14px;margin:6px 0}
+.say p{margin:4px 0;font-weight:600}
+.say p:before{content:"\201C"}.say p:after{content:"\201D"}
+ul{padding-left:20px;margin:4px 0}li{margin:6px 0}
+.cite{display:block;font-size:12px;color:#6E3B24}
+.cite a{color:#6E3B24}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:#FFD400;color:#121212;font-family:inherit}
+.btn.alt{background:#26301F;color:#fff}
+.warn{background:#FFF6CC;border-left:5px solid #FFD400;padding:10px 12px;border-radius:8px;font-size:14px;margin:8px 0}
+.foot{font-size:12px;color:#6E3B24;margin-top:18px}
+select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
+.hide{display:none}
+#recbar{position:sticky;top:0;z-index:5;background:#121212;color:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;display:none;align-items:center;gap:10px}
+#recbar.show{display:flex}
+#recbar video{width:88px;height:118px;object-fit:cover;border-radius:10px;background:#333}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e33;margin-right:6px;animation:b 1s infinite}
+@keyframes b{50%{opacity:.2}}
+#recbar .info{flex:1;font-size:14px}
+#recbar .btn{padding:8px 10px;font-size:14px}
+#live{display:none}
+#live.show{display:block}
+#heard{font-size:13px;color:#555;max-height:90px;overflow:auto;background:#F5EFE2;border-radius:8px;padding:8px;margin-top:6px}
+.pop{background:#FFD400;border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 3px 0 #6E3B24}
+.pop b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:18px}
+.pop .say{margin:8px 0 4px}
+.lock{opacity:.85;border:2px dashed #6E3B24}
+
+</style></head><body><div class="wrap">
+
+<header>
+<small>The Police App · Maryland</small>
+<h1>Po Po</h1>
+<div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
+<div id="loc">Finding your location…</div>
+</header>
+
+<button class="mic" id="mic">🎙️ Police are here</button>
+<p class="hint" id="hint">Tap to start recording video and listening. When the officer says something like "can I search your car", the answer pops up on screen. Or pick what's happening below.</p>
+
+<div id="recbar"><video id="pv" muted playsinline autoplay></video><div class="info"><div><span class="dot"></span><b id="rectime">Recording 0:00</b></div><div style="font-size:12px;opacity:.85;margin-top:4px">Say it calmly: "Officer, I'm recording for my safety."</div><div class="row"><button class="btn" id="recstop">Stop and save video</button></div></div></div>
+
+<div class="card hide" id="camfb"><h2>Record with your camera</h2><p style="margin:0 0 8px;font-size:14px">This browser won't let the app run the camera by itself. Tap below to record with your phone's camera. When you finish, tap Use Video, then save it.</p><label class="btn" style="display:inline-block">🎥 Start camera<input id="capin" type="file" accept="video/*" capture="environment" style="display:none"></label><div id="capmsg" style="font-size:14px;margin-top:8px"></div></div>
+
+<div class="card" id="live"><h2>Listening</h2><p style="margin:0;font-size:14px">When the officer says something like "can I search your car" or "step out", the answer pops up here.</p><div id="lstat" style="font-size:13px;font-weight:700;color:#6E3B24;margin-top:6px">Mic status: starting…</div><div id="pops"></div><div id="heard"></div><div class="row"><button class="btn alt" id="livestop">⏹ Stop recording and listening</button></div></div>
+
+<div class="grid">
+<button class="cat" data-cat="car"><span>🚗</span>Pulled over</button>
+<button class="cat" data-cat="door"><span>🚪</span>Police at my door</button>
+<button class="cat" data-cat="walk"><span>🚶</span>Out in public</button>
+<button class="cat" data-cat="building"><span>🏛️</span>In a public building</button>
+</div>
+
+<div class="card hide" id="savebox"></div>
+<div id="out"></div>
+
+<div class="card" id="always">
+<h2>Anywhere in Maryland</h2>
+<div class="say"><p>I'm going to remain silent.</p><p>I want a lawyer.</p><p>I do not consent to any searches.</p><p>Am I being detained, or am I free to go?</p></div>
+<ul id="alwaysList"></ul>
+<div id="complain"></div>
+</div>
+
+<div class="card lock"><h2>Coming in the paid version</h2><ul><li>AI that listens to the whole conversation and coaches you in real time</li><li>Talks to you through your earbud, out loud on speaker, or in a quiet whisper mode</li><li>Your video backed up to the cloud right away, even if your phone is taken</li><li>All 50 states</li></ul></div>
+
+<p class="foot">This is general information about Maryland and federal law, checked from official sources in December 2026. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
+</div>
+
+<script>
+var L={
+p2109:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcp&section=2-109&enactments=false",
+t16112:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=16-112&enactments=false",
+t13409:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=13-409&enactments=false",
+t17104:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=17-104.2&enactments=false",
+hiibel:"https://supreme.justia.com/cases/federal/us/542/177/",
+wilson:"https://supreme.justia.com/cases/federal/us/519/408/",
+johnson:"https://supreme.justia.com/cases/federal/us/555/323/",
+rodriguez:"https://supreme.justia.com/cases/federal/us/575/348/",
+dyson:"https://supreme.justia.com/cases/federal/us/527/465/",
+p1211:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcp&section=1-211&enactments=false",
+t162052:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=16-205.2&enactments=false",
+t162051:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=16-205.1&enactments=false",
+birchfield:"https://supreme.justia.com/cases/federal/us/579/438/",
+payton:"https://supreme.justia.com/cases/federal/us/445/573/",
+king:"https://supreme.justia.com/cases/federal/us/563/452/",
+steagald:"https://supreme.justia.com/cases/federal/us/451/204/",
+sb178:"https://mgaleg.maryland.gov/2021RS/fnotes/bil_0008/sb0178.pdf",
+brigham:"https://supreme.justia.com/cases/federal/us/547/398/",
+randolph:"https://supreme.justia.com/cases/federal/us/547/103/",
+aclu:"https://www.aclu-md.org/en/know-your-rights/your-rights-during-police-encounters",
+terry:"https://supreme.justia.com/cases/federal/us/392/1/",
+wiretap:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=10-402&enactments=false",
+l9408:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=9-408&enactments=false",
+rule16208:"https://www.courts.state.md.us/reference/cellphonenotice",
+l6409:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=6-409&enactments=false",
+usps:"https://www.ecfr.gov/current/title-39/chapter-I/subchapter-D/part-232/section-232.1",
+miranda:"https://supreme.justia.com/cases/federal/us/384/436/",
+riley:"https://supreme.justia.com/cases/federal/us/573/373/",
+juv:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-8A-14.2&enactments=false",
+force:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gps&section=3-524&enactments=false"
+};
+function c(t,u){return '<span class="cite">'+(u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</span>';}
+function li(arr){return '<ul>'+arr.map(function(x){return '<li>'+x[0]+c(x[1],x[2])+'</li>'}).join('')+'</ul>';}
+
+var D={
+car:{t:"Pulled over",
+say:["Officer, my license and registration are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],
+sections:[
+["What the officer must do",[
+["Show ID and tell you their name, ID number, agency and why they stopped you (unless there's an emergency).","Md. Crim. Proc. §2-109",L.p2109]]],
+["What the driver must do",[
+["Hand over your driver's license when asked. Holding it up to the window doesn't count. Never give a false name.","Md. Transp. §16-112",L.t16112],
+["Show your registration card (or rental agreement) when asked.","Md. Transp. §13-409",L.t13409],
+["Show proof of insurance when asked. A card on your phone is fine.","Md. Transp. §17-104.2",L.t17104],
+["Get out of the car if ordered. Passengers can be ordered out too.","Maryland v. Wilson (1997)",L.wilson]]],
+["Passengers",[
+["No Maryland law makes a passenger show ID or give a name. Never give a false name.","Hiibel v. Nevada (2004); Md. Crim. Law §9-501",L.hiibel],
+["You can ask \"Am I free to leave?\" but you can usually be held for the length of the stop.","Brendlin v. California (2007)",""]]],
+["Searches",[
+["Police can search the car without a warrant only if they have probable cause. Otherwise they need your consent, and you can say no.","Maryland v. Dyson (1999)",L.dyson],
+["The smell of cannabis alone is NOT a legal reason to stop or search you or your car in Maryland (since July 1, 2023). Odor plus other facts can be enough.","Md. Crim. Proc. §1-211; Md. appellate rulings 2026",L.p1211],
+["A pat-down is allowed only if the officer reasonably suspects you're armed and dangerous.","Arizona v. Johnson (2009)",L.johnson],
+["Police can't drag the stop out (for example, to wait for a drug dog) without reasonable suspicion of something more.","Rodriguez v. U.S. (2015)",L.rodriguez],
+["Police generally need a warrant to search your phone.","Riley v. California (2014)",L.riley]]],
+["Sobriety tests",[
+["You can refuse the handheld roadside breath test with no license penalty. Field sobriety tests are voluntary.","Md. Transp. §16-205.2",L.t162052],
+["Refusing the breath or blood test after arrest means a license suspension (270 days first time, 2 years second time) and can be used against you in court.","Md. Transp. §16-205.1",L.t162051],
+["A blood test generally needs a warrant or your consent.","Birchfield v. North Dakota (2016)",L.birchfield]]],
+["Recording",[
+["You may record the stop if you're acting lawfully and safely. The officer may not stop you from recording.","Md. Crim. Proc. §2-109(c)",L.p2109]]]
+]},
+door:{t:"Police at my door",
+say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],
+sections:[
+["You don't have to open the door",[
+["Without a warrant, your consent or a real emergency, police can't come in. Talk through the closed door.","Payton v. New York (1980)",L.payton],
+["Police can knock like any visitor. You don't have to answer. If you open up and talk, that's voluntary.","Kentucky v. King (2011)",L.king],
+["If a roommate who is home says no, another roommate's yes doesn't override it.","Georgia v. Randolph (2006)",L.randolph]]],
+["If they say they have a warrant",[
+["Check that it's signed by a judge and has your address. Maryland warrants expire 10 days after they're issued.","Md. Crim. Proc. §1-203 (2021 changes)",L.sb178],
+["A search warrant only allows searching the places and items listed on it.","Payton; Steagald v. U.S. (1981)",L.steagald],
+["An arrest warrant lets police enter the named person's own home if they believe that person is inside. To arrest a guest in someone else's home, they need a search warrant.","Steagald v. U.S. (1981)",L.steagald],
+["Officers serving a warrant must be in uniform with a badge and name tag, and, unless it's a no-knock warrant or an emergency, give you at least 20 seconds to open the door.","Md. Crim. Proc. §1-203 (2021 changes)",L.sb178]]],
+["Emergencies",[
+["Police can enter without a warrant to help someone hurt or in danger, to stop evidence being destroyed, or when chasing a fleeing suspect.","Brigham City v. Stuart (2006)",L.brigham]]],
+["Stepping outside",[
+["If you step out to talk, shut the door behind you. Your doorway and porch count as public, so you can be arrested there if police have probable cause.","U.S. v. Santana (1976); ACLU of Maryland",L.aclu],
+["If they search anyway, don't physically interfere. Stay silent, watch, and write down what happened.","Md. Crim. Law §9-408",L.l9408]]]
+]},
+walk:{t:"Out in public",
+say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],
+sections:[
+["Stops and pat-downs",[
+["Police can briefly hold you only if they reasonably suspect a crime. They can pat down the outside of your clothes only if they reasonably suspect you're armed.","Terry v. Ohio (1968)",L.terry],
+["If you're not being detained, you can calmly walk away.","Florida v. Bostick (1991); ACLU of Maryland",L.aclu]]],
+["Your name and ID",[
+["Maryland has no general law making you give your name or ID while walking. Never give a false name or lie to police: that's a crime.","Hiibel v. Nevada (2004); Md. Crim. Law §§9-501, 9-502",L.hiibel],
+["Exceptions: on MTA transit, if you're cited for a fare violation, you must give your true name and address.","Md. Transp. §7-704.1",""]]],
+["Recording police",[
+["The officer may not stop you from recording if you're acting lawfully and safely.","Md. Crim. Proc. §2-109(c)",L.p2109],
+["Maryland's two-party consent law covers private conversations. Officers working in public generally aren't in a private conversation. Phone calls always need everyone's consent.","Md. Cts. & Jud. Proc. §10-402; 2010 Md. Attorney General letter",L.wiretap],
+["Maryland has no set buffer distance, but obey a lawful order to step back. Interfering with an arrest is a crime.","Md. Crim. Law §9-408",L.l9408]]]
+]},
+building:{t:"In a public building",
+say:["What lawful business rule am I breaking?","I'm going to remain silent.","I do not consent to any searches."],
+sections:[
+["Courthouses",[
+["Taking photos or video by phone or any device is banned inside Maryland court buildings at all times unless the court allows it. Phones must be off in courtrooms. Security can inspect your phone.","Maryland Rule 16-208",L.rule16208]]],
+["Being told to leave",[
+["During business hours, refusing to leave is only a crime if you appear to have no lawful business there or are disrupting it, AND an authorized government employee asks you to leave. Penalty up to 6 months and/or $1,000.","Md. Crim. Law §6-409",L.l6409],
+["Peaceful, protected activity can count as lawful business, but not if it disrupts the building's work.","Md. Crim. Law §6-409; Mauler v. Arlotto (4th Cir.)",L.l6409]]],
+["Post offices (federal rules)",[
+["Bags can be inspected. News photos are allowed in lobbies and hallways unless signs or staff say otherwise. Other photos need the postmaster's OK.","39 C.F.R. §232.1",L.usps]]],
+["City halls and libraries",[
+["No statewide Maryland rule covers photos or ID in city halls and libraries. Each building's posted rules apply. Recording someone's private conversation without consent can still break the wiretap law.","Md. Cts. & Jud. Proc. §10-402",L.wiretap]]]
+]}
+};
+
+var ALWAYS=[
+["You have the right to stay silent, but you must say it out loud. Just staying quiet may not protect you.","Miranda v. Arizona (1966); Salinas v. Texas (2013)",L.miranda],
+["Ask clearly for a lawyer. You get a free one if you can't afford one.","Miranda; Edwards v. Arizona (1981)",L.miranda],
+["Police generally need a warrant to search your phone.","Riley v. California (2014)",L.riley],
+["Don't resist, even if you think it's unfair. Resisting arrest can bring up to 3 years and/or $5,000. Fight it later.","Md. Crim. Law §9-408",L.l9408],
+["Under 18: police can't question a child in custody until the child has talked to a lawyer and police have tried to reach a parent.","Md. Cts. & Jud. Proc. §3-8A-14.2",L.juv],
+["Officers must de-escalate, use only necessary force, step in if another officer goes too far, and give first aid.","Md. Public Safety §3-524",L.force],
+["Write down the officer's name, badge number, car number and the time. Ask witnesses for their contact info.","ACLU of Maryland",L.aclu]
+];
+document.getElementById('alwaysList').innerHTML=ALWAYS.map(function(x){return '<li>'+x[0]+c(x[1],x[2])+'</li>'}).join('');
+
+var PAB={
+"Anne Arundel":"Anne Arundel County Office of Police Accountability: (410) 222-2770, https://www.aacounty.org/office-police-accountability/submit-complaint",
+"Baltimore County":"Baltimore County Police Accountability Board: 410-887-2450, PAB@baltimorecountymd.gov",
+"Howard":"Howard County Police Accountability Board: PABinfo@howardcountymd.gov"
+};
+var county="";
+function complain(){
+ var h='<h3>Filing a complaint</h3><p style="margin:4px 0">Every Maryland county has a Police Accountability Board. You can file with the board or with the officer\'s own department. Include the officer\'s name, what happened and your contact info.'+c("Md. Public Safety §§3-102 to 3-104","")+'</p>';
+ for(var k in PAB){ if(county.indexOf(k)>-1){ h+='<p style="margin:6px 0"><b>'+PAB[k]+'</b></p>'; } }
+ h+='<p style="margin:6px 0;font-size:14px">ACLU of Maryland complaint line: (443) 524-2558</p>';
+ document.getElementById('complain').innerHTML=h;
+}
+complain();
+
+function show(cat){
+ var d=D[cat]; if(!d) return;
+ [].forEach.call(document.querySelectorAll('.cat'),function(b){b.classList.toggle('active',b.getAttribute('data-cat')==cat)});
+ var h='<div class="card"><h2>'+d.t+'</h2>';
+ if(notMD) h+='<div class="warn">You seem to be outside Maryland. These are Maryland rules. The federal ones (warrants, searches, staying silent) still apply everywhere.</div>';
+ if(cat=='walk' && county.indexOf('Montgomery')>-1) h+='<div class="warn">Montgomery County may require you to give your true name when you are lawfully detained. If asked, give your real name.</div>';
+ h+='<h3>Say this</h3><div class="say">'+d.say.map(function(s){return '<p>'+s+'</p>'}).join('')+'</div>';
+ d.sections.forEach(function(s){h+='<h3>'+s[0]+'</h3>'+li(s[1]);});
+ h+='<div class="row"><button class="btn" id="read">🔊 Read it to me</button><button class="btn alt" id="stop">Stop</button></div></div>';
+ var o=document.getElementById('out'); o.innerHTML=h;
+ document.getElementById('read').onclick=function(){speak(d)};
+ document.getElementById('stop').onclick=function(){if(window.speechSynthesis)speechSynthesis.cancel()};
+ o.scrollIntoView({behavior:'smooth'});
+}
+function speak(d){
+ if(!window.speechSynthesis) return;
+ speechSynthesis.cancel();
+ var txt=d.t+'. You can say: '+d.say.join(' ')+' ';
+ d.sections.forEach(function(s){txt+=s[0]+'. '+s[1].map(function(x){return x[0]}).join(' ')+' ';});
+ var u=new SpeechSynthesisUtterance(txt); u.rate=1; speechSynthesis.speak(u);
+}
+[].forEach.call(document.querySelectorAll('.cat'),function(b){b.onclick=function(){show(b.getAttribute('data-cat'))}});
+
+function pick(text){
+ var t=text.toLowerCase();
+ if(/pull|driv|car|traffic|lights|truck|road|vehicle/.test(t)) return 'car';
+ if(/door|home|house|apartment|knock|porch/.test(t)) return 'door';
+ if(/court|city hall|library|post office|building|office|inside/.test(t)) return 'building';
+ if(/walk|street|public|outside|park|sidewalk|stopped me/.test(t)) return 'walk';
+ return '';
+}
+var mic=document.getElementById('mic'),hint=document.getElementById('hint');
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var curCat='';
+var _show=show; show=function(cat){curCat=cat;_show(cat);};
+
+/* ---------- video recording ---------- */
+var rec=null,chunks=[],stream=null,t0=0,tick=null,mime='';
+function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function camFail(msg){
+ document.getElementById('camfb').classList.remove('hide');
+ hint.textContent=msg+' Use the "Start camera" button below to record.';
+}
+function startRec(){
+ if(rec) return Promise.resolve(true);
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){ camFail("Video isn't recording: this browser blocked the app from using the camera."); return Promise.resolve(false); }
+ return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:true}).then(function(st){
+  stream=st; document.getElementById('pv').srcObject=st;
+  ['video/mp4','video/webm;codecs=vp9,opus','video/webm'].some(function(m){if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)){mime=m;return true}});
+  rec=new MediaRecorder(st,mime?{mimeType:mime}:undefined); chunks=[];
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=saveRec; rec.start(2000);
+  t0=Date.now(); document.getElementById('recbar').classList.add('show');
+  tick=setInterval(function(){document.getElementById('rectime').textContent='Recording '+fmt(Math.round((Date.now()-t0)/1000))},1000);
+  return true;
+ }).catch(function(){ camFail("Video isn't recording: the camera was blocked or not allowed."); return false; });
+}
+function stopRec(){ if(rec&&rec.state!=='inactive') rec.stop(); }
+function saveRec(){
+ clearInterval(tick); if(stream) stream.getTracks().forEach(function(t){t.stop()});
+ document.getElementById('recbar').classList.remove('show');
+ var type=(mime||'video/webm').split(';')[0], ext=type.indexOf('mp4')>-1?'mp4':'webm';
+ var blob=new Blob(chunks,{type:type}), name='police-stop-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+ext;
+ rec=null; stream=null; offerSave(blob,name,type);
+}
+function offerSave(blob,name,type){
+ var box=document.getElementById('savebox'); box.classList.remove('hide');
+ var url=URL.createObjectURL(blob);
+ box.innerHTML='<h2>Save your video</h2><video src="'+url+'" controls playsinline style="width:100%;border-radius:10px;background:#000"></video><p style="font-size:15px;margin:8px 0;font-weight:700">Your video is NOT in your Photos yet. Tap the button below, then tap "Save Video".</p><div class="row"><button class="btn" id="savebtn">💾 Save to Photos</button></div>';
+ box.scrollIntoView({behavior:'smooth'});
+ document.getElementById('savebtn').onclick=function(){
+  var f; try{f=new File([blob],name,{type:type})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:'Police stop video'}).catch(function(){dl(blob,name)});
+  else dl(blob,name);
+ };
+}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ var m='Downloaded '+name+' to your Files app, in the Downloads folder (not Photos). On iPhone: open Files, tap Downloads, tap the video, tap Share, then Save Video.';
+ hint.textContent=m; var sb=document.getElementById('savebox'); if(sb){var p=document.createElement('p');p.style.cssText='font-size:14px;font-weight:700;color:#6E3B24';p.textContent=m;sb.appendChild(p);}}
+document.getElementById('recstop').onclick=function(){stopAll()};
+
+/* ---------- listening for what the officer says ---------- */
+var R=[
+[/license|registration|insurance/,'License and registration','car',["Here's my license and registration."],"Drivers must hand these over when asked. Passengers don't have to show ID.",'Md. Transp. §§16-112, 13-409, 17-104.2',L.t16112],
+[/step out|get out|out of the (car|vehicle)|exit the/,'Ordered out of the car','car',["I'm getting out. I do not consent to any searches."],"Police can order drivers and passengers out. Do it calmly. Getting out is not consent to a search.",'Maryland v. Wilson (1997)',L.wilson],
+[/search|look (in|inside|around)|mind if i|check (your|the) (car|bag|trunk)|go through/,'They want to search','',["I do not consent to any searches."],"You can say no. They can only search a car without your OK if they have probable cause. Don't physically stop them.",'Maryland v. Dyson (1999); Schneckloth v. Bustamonte (1973)',L.dyson],
+[/smell|marijuana|weed|cannabis|pot\b/,'Cannabis smell','',["I do not consent to any searches."],"In Maryland, the smell of cannabis alone is not a legal reason to stop or search you. Odor plus other facts can be.",'Md. Crim. Proc. §1-211',L.p1211],
+[/where (are|you) (you )?(going|coming|headed)|do you know why|what are you doing|been drinking|how much have you/,'Questions','',["I'm going to remain silent."],"You don't have to answer questions about where you're going or what you've been doing. Say it out loud.",'Md. Decl. of Rights Art. 22; Salinas v. Texas (2013)',L.miranda],
+[/\bid\b|identification|what('s| is) your name|your name/,'They ask for ID','',["Am I being detained?"],"Drivers must show a license. Passengers and people walking in Maryland don't have to give a name or ID. Never give a false name.",'Hiibel v. Nevada (2004); Md. Crim. Law §9-501',L.hiibel],
+[/breath|blow|breathalyzer|sobriety|walk (the|a) line|follow my (finger|pen)/,'Sobriety tests','car',["I decline the roadside tests."],"The handheld roadside breath test and field sobriety tests are voluntary, with no license penalty for saying no. Refusing the test after arrest means a license suspension.",'Md. Transp. §§16-205.2, 16-205.1',L.t162052],
+[/warrant/,'Warrant','',["Please slide the warrant under the door or hold it to the window."],"Check that a judge signed it and it has your address. A search warrant only covers the places and items it lists.",'Payton v. New York (1980); Md. Crim. Proc. §1-203',L.payton],
+[/let (us|me) in|open the door|come in(side)?|step inside/,'They want to come in','door',["I can't let you in without a warrant."],"Without a warrant, your consent or a real emergency, police can't come into your home. Talk through the closed door.",'Payton v. New York (1980)',L.payton],
+[/phone|unlock|passcode/,'Your phone','',["I do not consent to a search of my phone."],"Police generally need a warrant to search your phone.",'Riley v. California (2014)',L.riley],
+[/stop recording|turn (that|it) off|put (your|the) phone down|no recording|can't record/,'They tell you to stop recording','',["I'm recording for my safety, and I'm not interfering."],"In Maryland an officer may not stop you from recording if you're acting lawfully and safely. Obey an order to step back.",'Md. Crim. Proc. §2-109(c)',L.p2109],
+[/pat you down|frisk|any weapons|turn around|hands on/,'Pat-down','',["I do not consent to any searches."],"They can pat the outside of your clothes only if they reasonably suspect you're armed. Don't resist.",'Terry v. Ohio (1968)',L.terry],
+[/under arrest|you're being detained|you are being detained|put your hands behind/,'Detained or arrested','',["I'm going to remain silent. I want a lawyer."],"Don't resist, even if it's unfair. Ask for a lawyer and stop talking. Fight it later.",'Md. Crim. Law §9-408; Miranda v. Arizona (1966)',L.l9408],
+[/free to go|you can go/,'Free to go','',["Thank you."],"If you're free to go, leave calmly.",'Florida v. Bostick (1991)',L.aclu],
+[/\bdog\b|k-?9|canine/,'Drug dog','car',["Am I free to go?"],"Police can't hold you past the time the traffic stop needs just to wait for a dog, unless they have reasonable suspicion of something more.",'Rodriguez v. U.S. (2015)',L.rodriguez],
+[/leave the building|trespass|need to leave|have to leave/,'Told to leave a building','building',["What lawful business rule am I breaking?"],"Refusing to leave a public building is only a crime if you seem to have no lawful business or are disrupting it, and an authorized employee asks you to leave.",'Md. Crim. Law §6-409',L.l6409]
+];
+var shown={}, listening=false, sr=null, heardTxt='';
+function popUp(r){
+ var key=r[1]; if(shown[key]&&Date.now()-shown[key]<30000) return; shown[key]=Date.now();
+ var d=document.createElement('div'); d.className='pop';
+ d.innerHTML='<b>'+r[1]+'</b><div class="say">'+r[3].map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'+r[4]+c(r[5],r[6]);
+ var box=document.getElementById('pops'); box.insertBefore(d,box.firstChild);
+ if(navigator.vibrate) navigator.vibrate(200);
+}
+function heard(text){
+ heardTxt=(heardTxt+' '+text).slice(-600); document.getElementById('heard').textContent=heardTxt.trim();
+ var t=text.toLowerCase();
+ if(!curCat){var g=pick(t); if(g) show(g);}
+ R.forEach(function(r){if(r[0].test(t)) popUp(r);});
+}
+var lastHeard=0, interimTxt='';
+function lstat(t){var e=document.getElementById('lstat'); if(e) e.textContent='Mic status: '+t;}
+function listen(){
+ document.getElementById('live').classList.add('show');
+ if(!SR){lstat("this browser can't listen. Answers won't pop up. Pick what's happening above.");return;}
+ listening=true; lastHeard=Date.now();
+ sr=new SR(); sr.lang='en-US'; sr.continuous=true; sr.interimResults=true;
+ sr.onstart=function(){lstat('listening… speak normally');};
+ sr.onresult=function(e){var interim='';
+  for(var i=e.resultIndex;i<e.results.length;i++){var tr=e.results[i][0].transcript;
+   if(e.results[i].isFinal){heard(tr);} else {interim+=tr; R.forEach(function(r){if(r[0].test(tr.toLowerCase())) popUp(r);});}}
+  lastHeard=Date.now(); if(interim) document.getElementById('heard').textContent=(heardTxt+' '+interim).trim(); lstat('hearing you ✔');};
+ sr.onerror=function(e){
+  var m={'not-allowed':'the microphone is blocked. Allow the microphone for this page.','service-not-allowed':'voice recognition is blocked in this browser. Try opening the link in Safari or Chrome.','audio-capture':"no microphone found, or the camera is already using it.",'network':'voice recognition needs internet.','no-speech':'no speech heard yet…'};
+  lstat(m[e.error]||('error: '+e.error)); if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture') listening=false;};
+ sr.onend=function(){ if(listening){ try{sr.start()}catch(e){} } };
+ try{sr.start()}catch(e){lstat("couldn't start listening.");}
+ setInterval(function(){ if(listening && Date.now()-lastHeard>12000) lstat("listening, but I haven't heard any words yet. If you're talking, the microphone may be blocked."); },4000);
+}
+function stopListen(){listening=false; if(sr) try{sr.stop()}catch(e){}; document.getElementById('live').classList.remove('show');}
+function stopAll(){stopListen(); stopRec(); mic.classList.remove('on'); mic.textContent='🎙️ Police are here';}
+document.getElementById('livestop').onclick=stopAll;
+document.getElementById('capin').onchange=function(e){var f=e.target.files&&e.target.files[0]; if(!f) return;
+ document.getElementById('capmsg').textContent='Got your video ('+Math.round(f.size/1048576)+' MB).';
+ offerSave(f,f.name||'police-stop.mp4',f.type||'video/mp4');};
+
+mic.onclick=function(){
+ if(listening||rec){return;}
+ mic.classList.add('on'); mic.textContent='Starting…';
+ startRec().then(function(ok){
+  mic.textContent= ok ? '🔴 Recording and listening' : '👂 Listening (no video)';
+  if(ok) hint.textContent='Recording video and listening. You\'ll see the camera in the black bar at the top.';
+  listen();
+ });
+};
+var notMD=false, locEl=document.getElementById('loc');
+function setLoc(state,cty){
+ county=cty||""; notMD=!!state && state!=='Maryland';
+ locEl.innerHTML= state ? 'You are in <b>'+(cty?cty+', ':'')+state+'</b>'+(notMD?'. This app covers Maryland so far.':'') : 'Showing Maryland rules.';
+ complain();
+}
+if(navigator.geolocation){
+ navigator.geolocation.getCurrentPosition(function(p){
+  fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&localityLanguage=en')
+  .then(function(r){return r.json()}).then(function(j){
+   var cty=''; ((j.localityInfo&&j.localityInfo.administrative)||[]).forEach(function(a){if(/County|Baltimore city/i.test(a.name||'')&&!cty)cty=a.name;});
+   setLoc(j.principalSubdivision||'',cty);
+  }).catch(function(){setLoc('','')});
+ },function(){setLoc('','')},{timeout:10000,maximumAge:300000});
+} else setLoc('','');
+</script>
+</body></html>
