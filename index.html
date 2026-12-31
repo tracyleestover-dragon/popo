@@ -1581,4 +1581,40 @@ if(navigator.geolocation){
  },function(){setLoc('','')},{timeout:10000,maximumAge:300000});
 } else setLoc('','');
 </script>
+
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:9999;background:#121212;color:#fff;overflow:auto">
+<div style="max-width:440px;margin:0 auto;padding:28px 20px;font-family:Poppins,Arial,sans-serif">
+<div style="font-family:Anton,Impact,sans-serif;font-size:44px;color:#FFD400;line-height:1">PO PO</div>
+<div style="font-size:14px;margin:4px 0 18px">The Police App · know your rights the second police show up</div>
+<div style="background:#FFD400;color:#121212;border-radius:12px;padding:14px">
+<div style="font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;line-height:1.1">🎉 New Year's Eve special</div>
+<div style="font-size:15px;margin-top:6px">We're giving Po Po away <b>free to the first 1,000 people</b> who register. That's it. Register now and you'll also get a <b>special discount on Po Po Pro</b> when it launches.</div>
+</div>
+<form id="gform" style="margin-top:18px">
+<label style="font-size:14px">Your email</label>
+<input id="gemail" type="email" required autocomplete="email" placeholder="you@email.com" style="width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:0;margin:6px 0 10px">
+<label style="font-size:13px;display:flex;gap:8px;align-items:flex-start"><input id="gok" type="checkbox" required style="margin-top:3px"> <span>Yes, send me Po Po updates and my Pro discount. No spam. Unsubscribe any time.</span></label>
+<button type="submit" id="gbtn" style="display:block;width:100%;background:#FFD400;color:#121212;font-weight:700;font-size:18px;border:0;padding:14px;border-radius:12px;margin-top:14px">Register and get Po Po free</button>
+<div id="gerr" style="color:#FFD400;font-size:14px;margin-top:8px"></div>
+</form>
+<div style="font-size:12px;color:#EAE0CC;margin-top:16px">Po Po gives general legal information, not legal advice.</div>
+</div></div>
+<script>
+(function(){
+var K='popo_reg_v1',g=document.getElementById('gate');
+try{if(localStorage.getItem(K))return;}catch(e){}
+g.style.display='block';document.body.style.overflow='hidden';
+document.getElementById('gform').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var em=document.getElementById('gemail').value.trim(),err=document.getElementById('gerr');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){err.textContent='Please enter a real email address.';return;}
+ if(!document.getElementById('gok').checked){err.textContent='Please tick the box to register.';return;}
+ var b=document.getElementById('gbtn');b.disabled=true;b.textContent='Registering…';
+ var fd=new FormData();fd.append('entry.1545835416',em);fd.append('entry.63649582','NYE free 1000 signup');
+ fetch('https://docs.google.com/forms/d/e/1FAIpQLSdmMQ7IkmuWNNH3QEKAEwr_jbH0_OwIRAkU6LLC5iRBaKYPOg/formResponse',{method:'POST',mode:'no-cors',body:fd})
+ .then(function(){try{localStorage.setItem(K,em);}catch(e){}g.style.display='none';document.body.style.overflow='';})
+ .catch(function(){b.disabled=false;b.textContent='Register and get Po Po free';err.textContent='Couldn\'t register. Check your connection and try again.';});
+});
+})();
+</script>
 </body></html>
