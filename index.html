@@ -58,11 +58,12 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 </style></head><body><div class="wrap">
 
 <header>
-<small>The Police App · Maryland</small>
+<small>The Police App · MD · DC · VA · PA · DE</small>
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
-<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Maryland is live now. DC, Virginia, Pennsylvania and Delaware are coming real soon, with the rest of the 50 states to follow, so Po Po works wherever you go.</div>
+<div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Virginia, Pennsylvania and Delaware. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
 <div id="loc">Finding your location…</div>
+<div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="VA">Virginia</option><option value="PA">Pennsylvania</option><option value="DE">Delaware</option><option value="US">Another state (federal rights)</option></select></div>
 </header>
 
 <button class="mic" id="mic">🎙️ Police are here</button>
@@ -85,7 +86,7 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 <div id="out"></div>
 
 <div class="card" id="always">
-<h2>Anywhere in Maryland</h2>
+<h2 id="alwaysH">Anywhere in Maryland</h2>
 <div class="say"><p>I'm going to remain silent.</p><p>I want a lawyer.</p><p>I do not consent to any searches.</p><p>Am I being detained, or am I free to go?</p></div>
 <ul id="alwaysList"></ul>
 <div id="complain"></div>
@@ -97,7 +98,7 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 
 <div class="card" id="feedback"><h2>Help make Po Po better</h2><p>Found a bug, a wrong answer, or have an idea? Tell the creator directly.</p><a class="probtn" href="mailto:tracybuildsanything@gmail.com?subject=Po%20Po%20app%20feedback&body=What%20happened%20or%20what%20is%20your%20idea%3F%0A%0AYour%20phone%20(iPhone%20or%20Android)%3A%0A">Send feedback to Tracy</a><p style="font-size:13px;margin:8px 0 0">Opens your email app. Or write to tracybuildsanything@gmail.com</p></div>
 
-<p class="foot">This is general information about Maryland and federal law, checked from official sources in December 2026. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
+<p class="foot">This is general information about state and federal law, checked from official sources in December 2026. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
 </div>
 
 <script>
@@ -219,7 +220,8 @@ var ALWAYS=[
 ["Officers must de-escalate, use only necessary force, step in if another officer goes too far, and give first aid.","Md. Public Safety §3-524",L.force],
 ["Write down the officer's name, badge number, car number and the time. Ask witnesses for their contact info.","ACLU of Maryland",L.aclu]
 ];
-document.getElementById('alwaysList').innerHTML=ALWAYS.map(function(x){return '<li>'+x[0]+c(x[1],x[2])+'</li>'}).join('');
+function renderAlways(A){document.getElementById('alwaysList').innerHTML=A.map(function(x){return '<li>'+x[0]+c(x[1],x[2])+'</li>'}).join('');}
+renderAlways(ALWAYS);
 
 var PAB={
 "Anne Arundel":"Anne Arundel County Office of Police Accountability: (410) 222-2770, https://www.aacounty.org/office-police-accountability/submit-complaint",
@@ -228,6 +230,7 @@ var PAB={
 };
 var county="";
 function complain(){
+ if(typeof CUR!=='undefined'&&CUR.complaint){document.getElementById('complain').innerHTML=CUR.complaint(county);return;}
  var h='<h3>Filing a complaint</h3><p style="margin:4px 0">Every Maryland county has a Police Accountability Board. You can file with the board or with the officer\'s own department. Include the officer\'s name, what happened and your contact info.'+c("Md. Public Safety §§3-102 to 3-104","")+'</p>';
  for(var k in PAB){ if(county.indexOf(k)>-1){ h+='<p style="margin:6px 0"><b>'+PAB[k]+'</b></p>'; } }
  h+='<p style="margin:6px 0;font-size:14px">ACLU of Maryland complaint line: (443) 524-2558</p>';
@@ -239,8 +242,8 @@ function show(cat){
  var d=D[cat]; if(!d) return;
  [].forEach.call(document.querySelectorAll('.cat'),function(b){b.classList.toggle('active',b.getAttribute('data-cat')==cat)});
  var h='<div class="card"><h2>'+d.t+'</h2>';
- if(notMD) h+='<div class="warn">You seem to be outside Maryland. These are Maryland rules. The federal ones (warrants, searches, staying silent) still apply everywhere.</div>';
- if(cat=='walk' && county.indexOf('Montgomery')>-1) h+='<div class="warn">Montgomery County may require you to give your true name when you are lawfully detained. If asked, give your real name.</div>';
+ if(CUR.warn) h+='<div class="warn">'+CUR.warn+'</div>';
+ if(CUR.abbr=='MD' && cat=='walk' && county.indexOf('Montgomery')>-1) h+='<div class="warn">Montgomery County may require you to give your true name when you are lawfully detained. If asked, give your real name.</div>';
  h+='<h3>Say this</h3><div class="say">'+d.say.map(function(s){return '<p>'+s+'</p>'}).join('')+'</div>';
  d.sections.forEach(function(s){h+='<h3>'+s[0]+'</h3>'+li(s[1]);});
  h+='<div class="row"><button class="btn" id="read">🔊 Read it to me</button><button class="btn alt" id="stop">Stop</button></div></div>';
@@ -335,6 +338,248 @@ var R=[
 [/\bdog\b|k-?9|canine/,'Drug dog','car',["Am I free to go?"],"Police can't hold you past the time the traffic stop needs just to wait for a dog, unless they have reasonable suspicion of something more.",'Rodriguez v. U.S. (2015)',L.rodriguez],
 [/leave the building|trespass|need to leave|have to leave/,'Told to leave a building','building',["What lawful business rule am I breaking?"],"Refusing to leave a public building is only a crime if you seem to have no lawful business or are disrupting it, and an authorized employee asks you to leave.",'Md. Crim. Law §6-409',L.l6409]
 ];
+
+/* ===== Multi-state data ===== */
+var J=function(u){return 'https://supreme.justia.com/cases/federal/us/'+u+'/'};
+var U={mimms:J('434/106'),brendlin:J('551/249'),jardines:J('569/1'),lange:J('594/295'),caniglia:J('593/194'),schneck:J('412/218'),salinas:J('570/178'),edwards:J('451/477'),graham:J('490/386'),
+va:function(s){return 'https://law.lis.virginia.gov/vacode/'+s+'/'},
+pa18:"https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/",pa75:"https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/",
+de11:"https://delcode.delaware.gov/title11/c019/sc01/index.html",
+dc:function(s){return 'https://code.dccouncil.gov/us/dc/council/code/sections/'+s}};
+var FEDSEC={
+pat:["A pat-down is allowed only if the officer reasonably suspects you're armed and dangerous.","Arizona v. Johnson (2009)",L.johnson],
+drag:["Police can't drag the stop out (for example, to wait for a drug dog) without reasonable suspicion of something more.","Rodriguez v. U.S. (2015)",L.rodriguez],
+phone:["Police generally need a warrant to search your phone.","Riley v. California (2014)",L.riley],
+out:["Get out of the car if ordered. Passengers can be ordered out too.","Pennsylvania v. Mimms (1977); Maryland v. Wilson (1997)",L.wilson],
+noconsent:["You can say no to a search. Saying no is not a crime and isn't a reason to search.","Schneckloth v. Bustamonte (1973)",U.schneck],
+payton:["Without a warrant, your consent or a real emergency, police can't come in. Talk through the closed door.","Payton v. New York (1980)",L.payton],
+knock:["Police can knock like any visitor. You don't have to open the door or answer. A drug dog on your porch counts as a search.","Kentucky v. King (2011); Florida v. Jardines (2013)",L.king],
+randolph:["If a roommate who is home says no, another roommate's yes doesn't override it.","Georgia v. Randolph (2006)",L.randolph],
+emerg:["Police can enter without a warrant to help someone hurt or in danger, or in hot pursuit. Chasing someone for a minor offense doesn't automatically count.","Brigham City v. Stuart (2006); Lange v. California (2021)",L.brigham],
+terry:["Police can briefly hold you only if they reasonably suspect a crime. They can pat down the outside of your clothes only if they reasonably suspect you're armed.","Terry v. Ohio (1968)",L.terry],
+silent:["You have the right to stay silent, but you must say it out loud. Just staying quiet may not protect you.","Miranda v. Arizona (1966); Salinas v. Texas (2013)",L.miranda],
+lawyer:["Say clearly: \"I want a lawyer.\" Questioning must stop. You get a free one if you can't afford one.","Miranda; Edwards v. Arizona (1981)",L.miranda],
+write:["Write down the officer's name, badge number, car number, agency and the time. Ask witnesses for their contact info. Photograph any injuries.","",""]
+};
+var STATES={};
+
+/* ---------- VIRGINIA ---------- */
+STATES.VA={name:"Virginia",abbr:"VA",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist, even if it's unfair. Resisting arrest is a Class 1 misdemeanor: up to 12 months and/or $2,500. Fight it later.","Va. Code §§18.2-460(E), 18.2-11",U.va('18.2-460')],
+["Under 18: police must notify a parent and let the child contact them before questioning, and may not lie to the child about evidence.","Va. Code §16.1-247.1",U.va('16.1-247.1')],
+["Neck restraints are banned in most cases. Officers must step in to stop another officer's excessive force and give aid.","Va. Code §§19.2-83.4, 19.2-83.6",U.va('19.2-83.6')],
+FEDSEC.write],
+complaint:function(cty){var h='<h3>Filing a complaint</h3><p style="margin:4px 0">File with the officer\'s own department. Some Virginia cities and counties also have civilian review boards (they don\'t cover sheriffs).'+c("Va. Code §9.1-601",U.va('9.1-601'))+'</p>';
+ var m={"Fairfax":"Fairfax County Police Civilian Review Panel: 703-324-2502, PoliceCivilianReviewPanel@fairfaxcounty.gov","Richmond":"Richmond Civilian Review Board: 804-646-5239","Arlington":"Arlington Independent Policing Auditor: 703-228-4698. ACPD Internal Affairs: 703-228-4076","Alexandria":"Alexandria Independent Policing Auditor: 703-746-3993, policeoversight@alexandriava.gov","Virginia Beach":"Virginia Beach PD Professional Standards: 757-385-4145, VBPD@vbgov.com","Norfolk":"Norfolk Police Department: 757-664-3277"};
+ for(var k in m){if(cty.indexOf(k)>-1)h+='<p style="margin:6px 0"><b>'+m[k]+'</b></p>';}
+ return h+'<p style="margin:6px 0;font-size:14px">Virginia State Police Internal Affairs: (804) 799-3223, IAUnit@vsp.virginia.gov<br>ACLU of Virginia: 804-644-8022, intake@acluva.org</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license and registration are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What the officer must do",[["Officers making a roadside stop should be in uniform. Since 2026 on-duty officers must show their name or ID number and agency, and can't hide their face with a mask (a federal court blocked this rule for federal officers).","Va. Code §§19.2-78, 19.2-83.6:2",U.va('19.2-83.6:2')]]],
+["What the driver must do",[["Stop. Show your license and registration when asked. You may be asked to write your name.","Va. Code §46.2-104",U.va('46.2-104')],FEDSEC.out]],
+["Passengers",[["Virginia has no general law making a passenger give a name. But if you're lawfully detained and asked, giving a FALSE name is a crime. Stay silent or give your true name.","Va. Code §19.2-82.1",U.va('19.2-82.1')],["You can ask \"Am I free to leave?\"","Brendlin v. California (2007)",U.brendlin]]],
+["Searches",[["The smell of cannabis alone can't be used to stop you, search you or get a warrant. Evidence found that way is thrown out, even if you agreed to the search. (Not at airports or for commercial trucks.)","Va. Code §4.1-1302",U.va('4.1-1302')],
+["Police can't stop you just for window tint, something hanging from your mirror, an inspection sticker less than 4 months expired, or one brake light or headlight out. (Loud exhaust CAN get you stopped again.)","Va. Code §§46.2-1052, 46.2-1054, 46.2-1157, 46.2-1014, 46.2-1030",U.va('46.2-1054')],
+FEDSEC.noconsent,FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["You can refuse the handheld roadside breath test. The officer must tell you that, and refusing can't be used against you.","Va. Code §18.2-267",U.va('18.2-267')],
+["No Virginia law requires field sobriety tests (walk the line, follow my finger). They're generally treated as voluntary.","",""],
+["Refusing the breath or blood test after a DUI arrest: first time is a civil offense with a 1-year license suspension. A repeat breath refusal within 10 years is a crime with a 3-year loss.","Va. Code §18.2-268.3",U.va('18.2-268.3')]]],
+["Recording",[["Virginia is a one-party consent state, so you can record a conversation you're part of. The federal appeals court for Virginia held that livestreaming your own traffic stop is protected speech. Record openly and tell the officer before reaching for your phone.","Va. Code §19.2-62; Sharpe v. Winterville (4th Cir. 2023)",U.va('19.2-62')]]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Check that it names the place and what they're looking for. Before searching, officers must give you a copy of the warrant and the affidavit.","Va. Code §19.2-56",U.va('19.2-56')],
+["No-knock warrants are banned in Virginia. Officers must be uniformed, announce themselves loudly, and enter a home only between 8 AM and 5 PM unless a judge allows another time.","Va. Code §19.2-56",U.va('19.2-56')],
+["An immigration (ICE) form warrant is not signed by a judge and doesn't let them enter. A criminal warrant signed by a judge may.","ACLU of Virginia",""]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Stops and pat-downs",[FEDSEC.terry,["If you're not being detained, you can calmly walk away.","ACLU of Virginia",""]]],
+["Your name and ID",[["Virginia has no general law making you give your name while walking. Giving a FALSE name after a lawful detention is a Class 1 misdemeanor.","Va. Code §19.2-82.1",U.va('19.2-82.1')]]],
+["Recording police",[["No Virginia law bans recording on-duty police in public. Don't physically get in the way: refusing to stop obstructing after being told is a crime. If ordered to step back, step back.","Va. Code §18.2-460(A)",U.va('18.2-460')]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Public meetings",[["Anyone may photograph, film or record an open public meeting. The board can say where cameras go but can't ban recording.","Va. Code §2.2-3707(H)",U.va('2.2-3707')]]],
+["Courthouses",[["Cameras in a courtroom only if the judge allows it. Many courthouses limit phones in the whole building, so check the posted rules.","Va. Code §19.2-266",U.va('19.2-266')]]],
+["Being told to leave",[["Staying after the person in charge tells you to leave is a Class 1 misdemeanor. If told to leave, leave and complain later.","Va. Code §18.2-119",U.va('18.2-119')]]],
+["Other public areas",[["Filming in lobbies and areas open to the public is generally protected. Offices and staff-only areas can be off limits.","First Amendment",""]]]]}},
+R:{"Cannabis smell":"In Virginia, the smell of cannabis alone can't be used to stop or search you, and evidence found that way is thrown out even if you agreed.",
+"They ask for ID":"Drivers must show a license. Passengers and people walking in Virginia don't have to give a name, but never give a false one: that's a crime.",
+"Sobriety tests":"You can refuse the handheld roadside breath test, and the officer must tell you so. Refusing the test after arrest means a 1-year license suspension.",
+"They tell you to stop recording":"Virginia allows recording a conversation you're part of. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Don't resist, even if it's unfair. Resisting arrest in Virginia can bring up to 12 months. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after the person in charge tells you to leave is a misdemeanor in Virginia. Leave and complain later."}};
+
+/* ---------- PENNSYLVANIA ---------- */
+STATES.PA={name:"Pennsylvania",abbr:"PA",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist, even if it's unfair. Resisting arrest is a second-degree misdemeanor: up to 2 years and $5,000.","18 Pa.C.S. §5104",U.pa18+'00.051.004.000..HTM'],
+["Don't run. Since 2022, fleeing on foot from a lawful arrest or detention is its own crime.","18 Pa.C.S. §5104.2",U.pa18+'00.051..HTM'],
+["Under 18: police must promptly notify a parent and then release the child or take them to court.","42 Pa.C.S. §6326","https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.026.000..HTM"],
+["Ask for body-camera video quickly. Pennsylvania's request deadline is short (about 60 days).","42 Pa.C.S. Ch. 67A",""],
+FEDSEC.write],
+complaint:function(cty){var h='<h3>Filing a complaint</h3><p style="margin:4px 0">File with the officer\'s own department (internal affairs) or a local oversight board.</p>';
+ if(cty.indexOf('Philadelphia')>-1)h+='<p style="margin:6px 0"><b>Philadelphia Citizens Police Oversight Commission: https://www.phila.gov/departments/citizens-police-oversight-commission/</b></p>';
+ if(cty.indexOf('Allegheny')>-1)h+='<p style="margin:6px 0"><b>Pittsburgh Citizen Police Review Board: https://cprbpgh.org/about/contact-the-cprb<br>Allegheny County Independent Police Review Board: https://www.alleghenycounty.us/Government/Department-Directory/Commissions/Independent-Police-Review-Board/Filing-a-Complaint</b></p>';
+ if(cty.indexOf('Centre')>-1)h+='<p style="margin:6px 0"><b>State College Community Oversight Board: https://statecollegepa.us/745/Community-Oversight-Board</b></p>';
+ return h+'<p style="margin:6px 0;font-size:14px">Pennsylvania State Police: https://www.pa.gov/agencies/psp/contact-psp/compliment-complaint-procedures<br>ACLU of Pennsylvania: 215-592-1513 (Philadelphia), 412-681-7736 (Pittsburgh)</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license, registration and insurance are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What the officer needs",[["Police can stop a car if they reasonably suspect a Vehicle Code violation, or at a planned checkpoint.","75 Pa.C.S. §6308(b)",U.pa75+'00.063.008.000..HTM']]],
+["What the driver must do",[["Stop. Show your license, registration and proof of insurance when asked, and write your name if asked.","75 Pa.C.S. §6308(a)",U.pa75+'00.063.008.000..HTM'],["Forgot your license? You won't be convicted if you show a valid one within 15 days.","75 Pa.C.S. §1511",U.pa75+'00.015.011.000..HTM'],FEDSEC.out]],
+["Passengers",[["Passengers generally don't have to give a name unless police suspect them of something. Never give a false name: once you're told you're under investigation, that's a crime.","18 Pa.C.S. §4914; Pa. case law",U.pa18+'00.049.014.000..HTM']]],
+["Searches",[["Under Pennsylvania's constitution, police need a warrant AND probable cause to search your car, unless there's a real emergency. This is stronger than most states.","Commonwealth v. Alexander (Pa. 2020)","https://law.justia.com/cases/pennsylvania/supreme-court/2020/36-eap-2019.html"],
+["The smell of cannabis alone is not probable cause, but it can be one factor. Recreational cannabis is still illegal in Pennsylvania without a medical card.","Commonwealth v. Barr (Pa. 2021)","https://law.justia.com/cases/pennsylvania/supreme-court/2021/28-map-2021.html"],
+["Having a gun in the car isn't reasonable suspicion by itself. A 2026 ruling lets police temporarily secure a gun in plain view within the driver's reach.","Commonwealth v. Hicks (2019); Hawkins-Davenport (2026)",""],
+FEDSEC.noconsent,FEDSEC.pat,FEDSEC.drag,
+["In Pennsylvania police need a warrant to search your phone, even just to turn it on.","Commonwealth v. Fulton (Pa. 2018)",L.riley]]],
+["Sobriety tests",[["Police can ask for the handheld breath test if they suspect DUI. Refusing it does NOT suspend your license and can't be used as evidence, but they can still arrest you on other evidence.","75 Pa.C.S. §1547(k)",U.pa75+'00.015.047.000..HTM'],
+["No law requires field sobriety tests, but a refusal may be mentioned at trial.","Pa. case law",""],
+["Refusing the chemical test after a DUI arrest: 12-month license suspension (18 with a prior), and the refusal can be used at trial.","75 Pa.C.S. §1547",U.pa75+'00.015.047.000..HTM']]],
+["Recording",[["Pennsylvania bans secretly recording private conversations, but on-duty police in public don't have that privacy. Recording police in public is protected. Record openly.","18 Pa.C.S. §5702; Fields v. Philadelphia (3d Cir. 2017)",U.pa18+'00.057.002.000..HTM']]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["Officers must knock and announce (with limited exceptions) and leave a copy of the warrant and a receipt for anything taken.","Pa.R.Crim.P. 203, 207, 208","https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter2/chap2toc.html"],
+["An arrest warrant lets police enter the named person's own home. To enter someone else's home they need a search warrant, and Pennsylvania may require more.","Payton; Steagald; Commonwealth v. Romero (Pa. 2018)",L.steagald]]],
+["Emergencies",[FEDSEC.emerg,["If they come in anyway, don't physically resist. Say you don't consent and challenge it in court.","",""]]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Stops and pat-downs",[["Pennsylvania has three levels: a casual encounter (you may leave), a detention (needs reasonable suspicion) and an arrest (needs probable cause). Ask \"Am I free to go?\"","Phila. oversight commission guide (2026)","https://www.phila.gov/2026-07-17-mere-encounter-project-am-i-free-to-leave/"],FEDSEC.terry,["Don't run: fleeing on foot from a lawful detention is a crime.","18 Pa.C.S. §5104.2",U.pa18+'00.051..HTM']]],
+["Your name and ID",[["Pennsylvania has no general law making you give your name while walking. Exception: if police believe you broke a traffic law as a pedestrian, you must show ID. Never give a false name.","75 Pa.C.S. §6308(a); 18 Pa.C.S. §4914",U.pa18+'00.049.014.000..HTM']]],
+["Recording police",[["You can record on-duty police in public, including audio. Don't secretly record private conversations between other people.","Fields v. Philadelphia (3d Cir. 2017)","https://www.aclupa.org/cases/fields-v-city-philadelphia/"]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Courthouses",[["Recording or photographing in courtrooms, hearing rooms, judges' chambers or the area around them without court approval is a crime (up to 2 years). Check the signs at the door.","18 Pa.C.S. §5103.1",U.pa18+'00.051..HTM']]],
+["Public meetings",[["You may record open public meetings, following reasonable rules.","Sunshine Act, 65 Pa.C.S. §711","https://www.openrecords.pa.gov/SunshineAct.cfm"]]],
+["Being told to leave",[["Ignoring a face-to-face order to leave can be defiant trespass. It's a defense if the place was open to the public and you followed its lawful rules. If ordered, leave and challenge it later.","18 Pa.C.S. §3503(b)",U.pa18+'00.035.003.000..HTM']]]]}},
+R:{"License and registration":"Drivers must show license, registration and insurance when asked.",
+"They want to search":"You can say no. In Pennsylvania police generally need a warrant to search your car unless there's an emergency.",
+"Cannabis smell":"In Pennsylvania the smell of cannabis alone isn't probable cause, but it can be one factor.",
+"They ask for ID":"Drivers must show a license. Passengers and people walking generally don't have to give a name. Never give a false name.",
+"Sobriety tests":"Refusing the handheld breath test doesn't suspend your license. Refusing the test after arrest means a 12-month suspension.",
+"They tell you to stop recording":"Recording on-duty police in public is protected in Pennsylvania. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Don't resist or run. Resisting arrest in Pennsylvania can bring up to 2 years. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Ignoring an order to leave can be trespass. Leave and challenge it later."}};
+
+/* ---------- DELAWARE ---------- */
+STATES.DE={name:"Delaware",abbr:"DE",
+warn:"Delaware has a stop-and-identify law: with reasonable suspicion, police can demand your name, address and where you're going, and hold you up to 2 hours if you don't answer.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["Don't resist, even if the arrest is unlawful: it still counts. Resisting arrest is up to 1 year and $2,300, or up to 2 years if force is used.","11 Del. C. §1257","https://delcode.delaware.gov/title11/c042/index.html"],
+["Under 18: police may not use deception (lying about evidence, promising leniency) when questioning a child in custody.","11 Del. C. §§2021-2022","https://delcode.delaware.gov/title11/c020/sc02/index.html"],
+["A police chokehold counts as deadly force and is allowed only to protect someone's life.","11 Del. C. §607A",""],
+FEDSEC.write],
+complaint:function(cty){var h='<h3>Filing a complaint</h3><p style="margin:4px 0">File with the officer\'s department or the state Justice Department. Every Delaware department has an accountability board, but they are advisory.</p>';
+ var m={"New Castle":"New Castle County PD Professional Standards: 302-395-8008. Wilmington PD: 302-576-3197. Newark PD: 302-366-7110 ext. 3446","Kent":"Dover PD Internal Affairs: 302-736-7124"};
+ for(var k in m){if(cty.indexOf(k)>-1)h+='<p style="margin:6px 0"><b>'+m[k]+'</b></p>';}
+ return h+'<p style="margin:6px 0;font-size:14px">Delaware DOJ Civil Rights & Public Trust: (302) 577-5400, publictrust@delaware.gov<br>Delaware State Police: (302) 739-5990<br>ACLU of Delaware: 302-654-5326 ext. 107, legal@aclu-de.org</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license, registration and insurance are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What to expect",[["The officer usually says who they are, their agency and why they stopped you. If they're not in uniform, ask to see their credentials.","Delaware DMV guidance (SB 168)","https://dmv.de.gov/newsy/sb168/index.shtml"],["If you have a disability, Delaware's Blue Envelope program helps you hand over your documents safely.","HB 277 (2026)","https://legis.delaware.gov/BillDetail?LegislationId=142803"]]],
+["What the driver must do",[["Show your license, registration and insurance card when asked.","21 Del. C. §§2721(b), 2118(p)","https://delcode.delaware.gov/title21/c027/sc01/index.html"],FEDSEC.out]],
+["Passengers",[["This is disputed. Police may ask a passenger's name, and the state DMV says passengers must answer. You don't have to carry ID. Never give a false name.","Loper v. State (Del. 2010); State v. Merritt (2026)","https://courts.delaware.gov/opinions/download.aspx?id=402920"],
+["If ordered out of the car, get out. A passenger who refused was convicted of resisting arrest even though the order was questionable. Challenge it later.","State v. Merritt (Del. 2026)","https://courts.delaware.gov/opinions/download.aspx?id=402920"]]],
+["Searches",[["Delaware has no law banning searches based on cannabis smell alone. Odor is one factor police can use.","Juliano v. State (Del. 2021); State v. Taylor (2025)",""],
+["Adults 21+ can have a personal amount in the car in a closed container or out of reach. Using it in the car is a crime.","16 Del. C. §4764A","https://delcode.delaware.gov/title16/c047/sc04/index.html"],
+FEDSEC.noconsent,FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Refusing the handheld roadside breath test doesn't cost you your license.","21 Del. C. §2741(c)","https://delcode.delaware.gov/title21/c027/sc03/index.html"],
+["There's no license penalty for refusing field sobriety tests, but a Delaware court has counted refusal against a driver.","State v. Vonduyke (Del. Super. 2026)",""],
+["Refusing the test after a DUI arrest: license revoked 1 year (first), 18 months or 24 months with priors. The refusal can be used at trial.","21 Del. C. §§2742, 2749","https://delcode.delaware.gov/title21/c027/sc03/index.html"]]],
+["Recording",[["Recording police doing their jobs in public is protected. Delaware's own recording laws conflict, so record openly.","Fields v. Philadelphia (3d Cir. 2017)","https://www.aclupa.org/cases/fields-v-city-philadelphia/"]]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["The warrant must name the place to be searched. Officers must leave a copy and a receipt for anything taken.","11 Del. C. §2307","https://delcode.delaware.gov/title11/c023/sc01/index.html"],
+["A home can't be searched between 10 PM and 6 AM unless the judge specifically allowed it in the warrant.","11 Del. C. §2308","https://delcode.delaware.gov/title11/c023/sc01/index.html"]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Your name and ID",[["If police reasonably suspect you of a crime, they can demand your name, address, business and where you're going. If you don't answer, you can be held up to 2 hours (not an arrest). Refusing isn't a separate crime.","11 Del. C. §1902",U.de11],
+["Never lie: giving police false facts in an investigation is a crime.","11 Del. C. §1245A","https://delcode.delaware.gov/title11/c005/sc06/index.html"]]],
+["Stops and pat-downs",[["Delaware's constitution says you're stopped as soon as a reasonable person wouldn't feel free to ignore the police. Otherwise you can walk away.","Jones v. State (Del. 1999)",""],["A weapons pat-down needs a reasonable belief the officer is in danger.","11 Del. C. §1903",U.de11]]],
+["Recording police",[["Recording police doing their jobs in public is protected. Don't interfere.","Fields v. Philadelphia (3d Cir. 2017)","https://www.aclupa.org/cases/fields-v-city-philadelphia/"]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Courthouses",[["Phones and devices may not be used to take photos or record anywhere in the public areas of Delaware courthouses. Staff can take your phone or ask you to leave.","Delaware Judiciary device policy (2024)","https://courts.delaware.gov/forms/download.aspx?id=196698"]]],
+["Being told to leave",[["Staying in a building after an authorized person tells you to leave is criminal trespass (a misdemeanor). Leave and complain later.","11 Del. C. §§821-823","https://delcode.delaware.gov/title11/c005/sc03/index.html"]]],
+["Other public areas",[["No statewide Delaware rule. Filming in areas open to the public is generally protected; staff-only areas can be off limits.","First Amendment",""]]]]}},
+R:{"License and registration":"Drivers must show license, registration and insurance when asked.",
+"Cannabis smell":"Delaware has no law banning searches on cannabis smell alone. Odor can be one factor. You can still say no to a search.",
+"They ask for ID":"Drivers must show a license. In Delaware, if police reasonably suspect you of a crime, they can demand your name and address and hold you up to 2 hours if you don't answer. Never give a false name.",
+"Sobriety tests":"Refusing the handheld breath test doesn't cost your license, but refusing field tests can be used against you. Refusing the test after arrest means at least a 1-year revocation.",
+"They tell you to stop recording":"Recording police in public is protected. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Don't resist, even if the arrest is unlawful. In Delaware it still counts as resisting. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Staying after an authorized person tells you to leave is trespass in Delaware. Leave and complain later."}};
+
+/* ---------- WASHINGTON, DC ---------- */
+STATES.DC={name:"Washington, DC",abbr:"DC",
+warn:"Heads up: Congress has been voting on a bill that would repeal some DC police rules, including the rule that officers must tell you that you can refuse a search. Federal officers (Park Police, Capitol Police, federal agents) don't follow every DC rule.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,
+["After arrest, DC limits police questioning to 3 hours and you must be told your rights.","D.C. Code §5-115.01",U.dc('5-115.01')],
+["Never use force to resist someone you believe is an officer, even if the arrest is unlawful. Resisting arrest is up to 6 months and a fine.","D.C. Code §22-405.01",U.dc('22-405.01')],
+["Chokeholds are banned. An officer who sees one must give first aid or call EMS.","D.C. Code §5-125.03",U.dc('5-125.03')],
+["Note the agency: MPD, Park Police, Capitol Police, a federal agency or the National Guard. Troops are not police.","ACLU of DC","https://www.acludc.org/know-your-rights/encountering-law-enforcement-and-military-troops-in-d-c/"],
+FEDSEC.write],
+complaint:function(){return '<h3>Filing a complaint</h3><p style="margin:6px 0"><b>Office of Police Complaints: (202) 727-3838, 24-hour 866-588-0569, https://policecomplaints.dc.gov/service/file-a-complaint</b></p><p style="margin:6px 0;font-size:14px">MPD Internal Affairs: 1-800-298-4006, dcpolice.complaintsoffice@dc.gov<br>U.S. Park Police: (202) 610-7500<br>Other National Park Service officers: 888-294-3666<br>ACLU of DC: https://www.acludc.org/help/</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license and registration are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What the driver must do",[["Carry your license and show it when an officer asks.","D.C. Code §50-1401.01",U.dc('50-1401.01')],FEDSEC.out]],
+["Passengers",[["DC has no law making a passenger give a name. Never lie: giving false information to MPD in an investigation can be a crime. Stay silent instead.","D.C. Code §5-117.05",U.dc('5-117.05')]]],
+["Searches",[["Before a consent search, DC officers must tell you that you can refuse and that they won't search if you do. If that isn't on body camera or in writing, a court assumes you didn't consent. (Doesn't cover federal officers.)","D.C. Code §23-526",U.dc('23-526')],
+["The smell of cannabis, a small legal amount, or cash nearby is not a legal reason to stop or search you (except in a drunk or drugged driving investigation).","D.C. Code §48-921.02a",U.dc('48-921.02a')],
+FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["The handheld roadside breath test is voluntary. The officer must tell you so, and the result can't be used to prosecute you.","D.C. Code §50-1904.01",U.dc('50-1904.01')],
+["Refusing the chemical test after a DUI arrest: you lose your DC driving privilege for 12 months, need an ignition interlock, and the refusal can be used as evidence.","D.C. Code §50-1905",U.dc('50-1905')]]],
+["Recording",[["DC lets you record a conversation you're part of. MPD policy tells officers the public may record them. Record openly and don't interfere.","MPD General Order 304.19","https://go.mpdconline.com/GO/GO_304_19.pdf"]]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["A judge must approve it. A nighttime search needs special approval. You get a copy and a list of anything taken.","D.C. Code §§23-522, 23-524",U.dc('23-524')],
+["DC officers must knock and announce before entering.","D.C. Code §23-524(a); 18 U.S.C. §3109",U.dc('23-524')],
+["If they ask to come in or search, DC officers must first tell you that you can say no.","D.C. Code §23-526",U.dc('23-526')]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Stops and pat-downs",[FEDSEC.terry,["If a reasonable person would feel free to leave, you're not stopped and can walk away.","Dozier v. U.S. (D.C. 2019)","https://law.justia.com/cases/district-of-columbia/court-of-appeals/2019/15-cf-1098.html"],["Cannabis smell alone isn't a reason to stop you.","D.C. Code §48-921.02a",U.dc('48-921.02a')]]],
+["Your name and ID",[["DC has no law making you give your name. Don't lie, though: stay silent instead.","D.C. Code §5-117.05",U.dc('5-117.05')]]],
+["Federal land",[["On the National Mall, in parks and federal buildings, U.S. Park Police and other federal officers enforce federal rules. When they arrest under DC law, DC's force and chokehold limits still apply.","D.C. Code §5-302",U.dc('5-302')]]],
+["Recording police",[["MPD policy says the public may record officers. Federal officers aren't bound by that policy. Don't obstruct.","MPD General Order 304.19","https://go.mpdconline.com/GO/GO_304_19.pdf"]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Courthouses",[["Photos and recording are banned inside DC court buildings and the federal courthouse unless allowed. You can film from the public sidewalk outside.","DC Courts security policy","https://www.dccourts.gov/dc-courts/safety-security"]]],
+["Federal buildings",[["News photos are generally allowed in lobbies and hallways unless the agency or security says otherwise. Agency office space needs permission.","41 C.F.R. §102-74.420","https://www.ecfr.gov/current/title-41/section-102-74.420"]]],
+["Being told to leave",[["Refusing to leave a public building when the person in charge tells you to is a misdemeanor (up to 6 months). Leave and complain later.","D.C. Code §22-3302",U.dc('22-3302')]]]]}},
+R:{"They want to search":"You can say no. DC officers must tell you that you can refuse before a consent search.",
+"Cannabis smell":"In DC, the smell of cannabis alone is not a legal reason to stop or search you, except in an impaired-driving investigation.",
+"They ask for ID":"Drivers must show a license. Passengers and people walking in DC don't have to give a name. Never give false information.",
+"Sobriety tests":"The handheld breath test is voluntary in DC and the officer must say so. Refusing the test after arrest means losing your DC driving privilege for 12 months.",
+"They tell you to stop recording":"MPD policy says the public may record officers. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Never use force to resist, even if the arrest is unlawful. Ask for a lawyer and stop talking.",
+"Told to leave a building":"Refusing to leave when the person in charge tells you to is a misdemeanor in DC. Leave and complain later."}};
+
+/* ---------- EVERY OTHER STATE: federal rights ---------- */
+STATES.US={name:"your state",abbr:"US",fed:true,
+warn:"Your state's own rules are coming soon. Until then, these are the federal rights that apply in every state. Some state laws (like whether you must give your name) differ.",
+always:[FEDSEC.silent,FEDSEC.lawyer,FEDSEC.phone,["Don't resist, even if you think it's unfair. Fight it later in court or with a complaint.","",""],FEDSEC.write],
+complaint:function(){return '<h3>Filing a complaint</h3><p style="margin:4px 0">File with the officer\'s own department (internal affairs) or a local oversight board. You can also report civil rights violations to the U.S. Justice Department: https://civilrights.justice.gov</p><p style="margin:6px 0;font-size:14px">Find your state ACLU: https://www.aclu.org/about/affiliates</p>';},
+D:{car:{t:"Pulled over",say:["Officer, my license and registration are in my wallet and glove box. May I reach for them?","I do not consent to any searches.","I'm going to remain silent.","Am I free to go?"],sections:[
+["What the driver must do",[["Every state requires drivers to show a license when asked. Most also require registration and proof of insurance.","State law",""],FEDSEC.out]],
+["Passengers",[["Passengers are stopped too and can ask \"Am I free to leave?\" Whether a passenger must give a name depends on the state. Never give a false name.","Brendlin v. California (2007); Hiibel v. Nevada (2004)",U.brendlin]]],
+["Searches",[FEDSEC.noconsent,["Without consent, police generally need probable cause to search a car.","Automobile exception (U.S. Supreme Court)",L.dyson],FEDSEC.pat,FEDSEC.drag,FEDSEC.phone]],
+["Sobriety tests",[["Rules on roadside tests vary by state. Refusing the breath or blood test after a DUI arrest usually means a license suspension. A blood test generally needs a warrant.","Birchfield v. North Dakota (2016)",L.birchfield]]],
+["Recording",[["Most federal appeals courts recognize a right to record police doing their jobs in public. Record openly and don't interfere.","First Amendment",""]]]]},
+door:{t:"Police at my door",say:["I can't let you in without a warrant.","Please slide the warrant under the door or hold it up to the window.","I do not consent to any searches.","I'm going to remain silent."],sections:[
+["You don't have to open the door",[FEDSEC.payton,FEDSEC.knock,FEDSEC.randolph]],
+["If they say they have a warrant",[["A search warrant only covers the places and items it lists. An arrest warrant lets them enter the named person's own home; for someone else's home they need a search warrant.","Payton; Steagald v. U.S. (1981)",L.steagald]]],
+["Emergencies",[FEDSEC.emerg]]]},
+walk:{t:"Out in public",say:["Am I being detained, or am I free to go?","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Stops and pat-downs",[FEDSEC.terry,["If you're not being detained, you can calmly walk away.","Florida v. Bostick (1991)",L.aclu]]],
+["Your name and ID",[["About half the states have \"stop and identify\" laws that require your name when police reasonably suspect a crime. If unsure, give your true name. Never give a false one.","Hiibel v. Nevada (2004)",L.hiibel]]],
+["Recording police",[["Recording police in public is widely protected. Obey a lawful order to step back.","First Amendment",""]]]]},
+building:{t:"In a public building",say:["I'm recording in a public area.","I'm going to remain silent.","I do not consent to any searches."],sections:[
+["Courthouses",[["Most courthouses ban or limit recording. Check the posted rules at the door.","",""]]],
+["Post offices and federal buildings",[["Bags can be inspected. News photos are generally allowed in lobbies and hallways unless signs or staff say otherwise.","39 C.F.R. §232.1; 41 C.F.R. §102-74.420",L.usps]]],
+["Being told to leave",[["If someone in charge lawfully tells you to leave, leave and complain later. Staying can be trespass.","",""]]]]}},
+R:{"License and registration":"Drivers must show a license when asked.",
+"Cannabis smell":"Cannabis smell rules differ by state. You can still say no to a search.",
+"They ask for ID":"Drivers must show a license. Some states require your name if police suspect a crime. Never give a false name.",
+"Sobriety tests":"Rules on roadside tests differ by state. Refusing the test after arrest usually means a license suspension.",
+"They tell you to stop recording":"Recording police in public is widely protected. Don't interfere, and step back if ordered.",
+"Detained or arrested":"Don't resist, even if it's unfair. Ask for a lawyer and stop talking. Fight it later.",
+"Told to leave a building":"If someone in charge lawfully tells you to leave, leave and complain later."}};
+
+/* Maryland keeps the original data */
+STATES.MD={name:"Maryland",abbr:"MD",D:D,always:ALWAYS,R:null,complaint:null};
+var NAME2AB={"Maryland":"MD","Virginia":"VA","Pennsylvania":"PA","Delaware":"DE","District of Columbia":"DC","Washington, D.C.":"DC","Washington DC":"DC","Washington, DC":"DC"};
+var CUR=STATES.MD, R_MD=R;
+function buildR(st){ if(!st.R) return R_MD; return R_MD.map(function(r){var o=st.R[r[1]]; if(!o) return (/Md\./.test(r[5]))?[r[0],r[1],r[2],r[3],r[4].replace(/ in Maryland/g,''),'','']:r; return [r[0],r[1],r[2],r[3],o,'',''];}).filter(Boolean);}
+
 var shown={}, listening=false, sr=null, heardTxt='';
 function popUp(r){
  var key=r[1]; if(shown[key]&&Date.now()-shown[key]<30000) return; shown[key]=Date.now();
@@ -384,11 +629,19 @@ mic.onclick=function(){
   listen();
  });
 };
-var notMD=false, locEl=document.getElementById('loc');
+var notMD=false, locEl=document.getElementById('loc'), stsel=document.getElementById('stsel');
+function useState(ab){
+ CUR=STATES[ab]||STATES.US; D=CUR.D; R=buildR(CUR); notMD=CUR.abbr!=='MD'; stsel.value=CUR.abbr;
+ document.getElementById('alwaysH').textContent=CUR.fed?'Anywhere in the U.S.':'Anywhere in '+CUR.name;
+ renderAlways(CUR.always); complain(); shown={};
+ if(curCat) _show(curCat);
+}
+stsel.onchange=function(){useState(stsel.value); locEl.innerHTML='Showing <b>'+(CUR.fed?'federal rights for every state':CUR.name+' rules')+'</b>.';};
 function setLoc(state,cty){
- county=cty||""; notMD=!!state && state!=='Maryland';
- locEl.innerHTML= state ? 'You are in <b>'+(cty?cty+', ':'')+state+'</b>'+(notMD?'. Your state is coming soon. Until then, the basic rights below (stay silent, ask for a lawyer, refuse searches) apply everywhere, but the Maryland-specific rules may not apply where you are.':'') : 'Showing Maryland rules.';
- complain();
+ county=cty||"";
+ var ab=state?(NAME2AB[state]||'US'):'MD';
+ useState(ab);
+ locEl.innerHTML= state ? 'You are in <b>'+(cty?cty+', ':'')+state+'</b>'+(ab=='US'?'. Your state\'s own rules are coming soon. For now Po Po shows the federal rights that apply in every state.':'. Showing '+CUR.name+' rules.') : 'Couldn\'t get your location. Showing Maryland rules. Pick your state above if that\'s wrong.';
 }
 if(navigator.geolocation){
  navigator.geolocation.getCurrentPosition(function(p){
