@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Po Po, The Police App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Po Po">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Poppins,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#EAE0CC;color:#121212;line-height:1.5}
@@ -47,7 +52,8 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 .pop{background:#FFD400;border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 3px 0 #6E3B24}
 .pop b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:18px}
 .pop .say{margin:8px 0 4px}
-.lock{opacity:.85;border:2px dashed #6E3B24}
+.lock{border:2px dashed #6E3B24}
+.probtn{display:block;text-align:center;background:#FFD400;color:#121212;font-weight:700;text-decoration:none;padding:14px;border-radius:12px;margin-top:14px;font-size:18px}
 
 </style></head><body><div class="wrap">
 
@@ -84,7 +90,9 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 <div id="complain"></div>
 </div>
 
-<div class="card lock"><h2>Coming in the paid version</h2><ul><li>AI that listens to the whole conversation and coaches you in real time</li><li>Talks to you through your earbud, out loud on speaker, or in a quiet whisper mode</li><li>Your video backed up to the cloud right away, even if your phone is taken</li><li>All 50 states</li></ul></div>
+<div class="card" id="homescreen"><h2>Open Po Po in one tap</h2><p><b>iPhone:</b> in Safari, tap Share, then "Add to Home Screen."<br><b>Android:</b> in Chrome, tap the 3 dots, then "Add to Home screen."</p><h2 style="margin-top:14px">Say "Hey Siri, Po Po"</h2><ol style="padding-left:20px;margin:6px 0"><li>Open the Shortcuts app and tap +.</li><li>Tap "Add Action", search "Open URLs" and tap it.</li><li>Tap "URL" and paste: <b>https://tracyleestover-dragon.github.io/popo/</b></li><li>Name it "Po Po" at the top and tap Done.</li></ol><button class="probtn" style="border:0;width:100%" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://tracyleestover-dragon.github.io/popo/').then(function(){this.textContent='Link copied';}.bind(this))">Copy the Po Po link</button><p style="font-size:14px;margin:8px 0 0">Now say "Hey Siri, Po Po" and the app opens.</p></div>
+
+<div class="card lock" id="pro"><h2>Po Po Pro: coming soon</h2><ul><li>When you stop recording, your untouched original uploads right away as <b>Private</b> to Po Po's YouTube channel, a safe copy away from the scene, with an optional copy to your own channel</li><li>AI that listens to the whole conversation and coaches you in real time</li><li>Talks to you through your earbud, out loud on speaker, or in a quiet whisper mode</li><li>All 50 states</li></ul><p style="margin:10px 0 0">Nothing ever goes public on its own.</p><a class="probtn" href="https://forms.gle/Yc6zd7abeMPxDnWV6" target="_blank" rel="noopener">Get notified when Pro launches</a><p style="font-size:13px;margin:8px 0 0">Leave your email and we'll send you the link to upgrade the day it's ready.</p></div>
 
 <p class="foot">This is general information about Maryland and federal law, checked from official sources in December 2026. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
 </div>
