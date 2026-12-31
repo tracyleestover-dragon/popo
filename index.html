@@ -31,6 +31,8 @@ h3{margin:14px 0 6px;font-size:16px;color:#26301F}
 .say p:before{content:"\201C"}.say p:after{content:"\201D"}
 ul{padding-left:20px;margin:4px 0}li{margin:6px 0}
 .cite{display:block;font-size:12px;color:#6E3B24}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#121212;color:#FFD400;border-radius:6px;padding:1px 6px;margin-right:4px}
+.fedbox{margin-top:8px;padding-top:6px;border-top:1px dashed #6E3B24;font-size:14px}
 .cite a{color:#6E3B24}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:#FFD400;color:#121212;font-family:inherit}
@@ -62,6 +64,8 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 <h1>Po Po</h1>
 <div style="font-size:14px;margin:-2px 0 6px">Know your rights the second police show up.</div>
 <div id="states" style="font-size:13px;line-height:1.4;background:#EAE0CC;color:#121212;border-left:4px solid #FFD400;border-radius:8px;padding:8px 10px;margin:8px 0">📍 Po Po uses your location to pull up the laws for where you are. Live now: Maryland, DC, Virginia, Pennsylvania, Delaware, North Carolina, West Virginia, New Jersey, New York, Texas and Florida. Everywhere else, Po Po shows the federal rights that protect you in every state while we add yours. All 50 states are on the way.</div>
+<div id="checked" style="font-size:13px;line-height:1.4;background:#26301F;color:#fff;border-radius:8px;padding:8px 10px;margin:8px 0">✅ We're constantly checking and updating these laws. Last checked: <b>December 31, 2026</b>. Every state gets a full re-check every 2 weeks.</div>
+<button class="btn" id="newsbtn" style="width:100%;margin:4px 0 8px">🆕 Laws that changed in your area (last 60 days)</button>
 <div id="loc">Finding your location…</div>
 <div style="margin:6px 0;font-size:14px">Not right? Pick your state: <select id="stsel" style="font-size:15px;padding:4px;border-radius:6px"><option value="MD">Maryland</option><option value="DC">Washington, DC</option><option value="VA">Virginia</option><option value="PA">Pennsylvania</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="TX">Texas</option><option value="WV">West Virginia</option><option value="US">Another state (federal rights)</option></select></div>
 </header>
@@ -98,7 +102,7 @@ select{font-family:inherit;padding:8px;border-radius:8px;border:1px solid #ccc}
 
 <div class="card" id="feedback"><h2>Help make Po Po better</h2><p>Found a bug, a wrong answer, or have an idea? Tell the creator directly.</p><a class="probtn" href="mailto:tracybuildsanything@gmail.com?subject=Po%20Po%20app%20feedback&body=What%20happened%20or%20what%20is%20your%20idea%3F%0A%0AYour%20phone%20(iPhone%20or%20Android)%3A%0A">Send feedback to Tracy</a><p style="font-size:13px;margin:8px 0 0">Opens your email app. Or write to tracybuildsanything@gmail.com</p></div>
 
-<p class="foot">This is general information about state and federal law, checked from official sources in December 2026. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
+<p class="foot">This is general information about state and federal law, checked from official sources, most recently on December 31, 2026, and re-checked every 2 weeks. It is not legal advice. Laws change, and every situation is different. Stay calm, keep your hands where officers can see them, and don't physically resist, even if you think the stop is unfair. Challenge it later in court or with a complaint.</p>
 </div>
 
 <script>
@@ -135,7 +139,10 @@ juv:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section
 force:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gps&section=3-524&enactments=false"
 };
 function c(t,u){return '<span class="cite">'+(u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</span>';}
-function li(arr){return '<ul>'+arr.map(function(x){return '<li>'+x[0]+c(x[1],x[2])+'</li>'}).join('')+'</ul>';}
+function isFed(x){var t=x[1]||'',u=x[2]||'';if(x.fed||/supreme\.justia\.com\/cases\/federal|supremecourt\.gov/.test(u)||/Cir\.|U\.S\.|Fourth Amendment|First Amendment/.test(t))return true;return /\((19|20)\d\d\)/.test(t)&&!/^(State|People|Commonwealth)\b/.test(t);}
+function isSt(x){var t=x[1]||'';return /§|Code|Stat\.|Law|Rule|N\.J\.S\.A|Directive|Policy|Act|art\.|\b(State|People|Commonwealth) v\.|\((N\.Y\.|N\.J\.|W\. ?Va\.|Fla\.|Tex\.|Del\.|Md\.|Va\.|Pa\.|N\.C\.|D\.C\.)/.test(t);}
+function tag(x){var f=isFed(x),s=isSt(x)&&!(CUR&&CUR.fed);var a=[];if(s)a.push('📍 '+(CUR?CUR.name:'State'));if(f)a.push('🇺🇸 Federal');return a.length?'<span class="tag">'+a.join(' + ')+'</span> ':'';}
+function li(arr){return '<ul>'+arr.map(function(x){return '<li>'+tag(x)+x[0]+c(x[1],x[2])+'</li>'}).join('')+'</ul>';}
 
 var D={
 car:{t:"Pulled over",
@@ -238,12 +245,29 @@ function complain(){
 }
 complain();
 
+var LASTCHECK='2026-12-31';
+var NEWS={
+NY:[{d:'2026-11-23',sec:'car',k:'court',t:"New York's highest court ruled that the smell of cannabis, or a legal amount of it, can't be the only reason to search you or your car. Burnt-cannabis smell can still count in an impaired-driving case.",c:"People v. Martin (N.Y. Ct. App. Nov. 23, 2026)",u:""}],
+NC:[{d:'2026-12-18',sec:'walk',k:'pending',t:"NOT LAW YET: the legislature passed a 25-foot buffer bill (HB 308, the HALO Act). The Governor has until about Jan 18, 2027 to act. If it becomes law, it takes effect March 1, 2027.",c:"N.C. House Bill 308 (2026)",u:"https://www.ncleg.gov/BillLookUp/2025/H308"}],
+TX:[{d:'2026-11-09',sec:'walk',k:'pending',t:"NOT LAW YET: bills to make it a crime to stay within 25 feet of police after a warning were filed for the session that starts Jan 12, 2027.",c:"Tex. SB 164 / HB 1059 (2027 session)",u:"https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB164"}]
+};
+var SECNAME={car:'Pulled over',door:'Police at my door',walk:'Out in public',building:'In a public building',all:'Everywhere'};
+function recent(sec){var cut=Date.now()-60*864e5;return (NEWS[CUR.abbr]||[]).filter(function(n){return new Date(n.d+'T12:00:00').getTime()>=cut&&(!sec||n.sec==sec||n.sec=='all');});}
+function fmtD(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function newsItem(n,withSec){return '<div style="margin:6px 0"><b>'+(n.k=='pending'?'⏳ Pending bill':n.k=='court'?'⚖️ Court ruling':'📜 New law')+' · '+fmtD(n.d)+(withSec?' · '+SECNAME[n.sec]:'')+'</b><br>'+n.t+c(n.c,n.u)+'</div>';}
+function newsBox(sec){var a=recent(sec);var where=CUR.fed?'federal law':CUR.name;var h='<div style="background:#EAE0CC;color:#121212;border-left:4px solid #6E3B24;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px"><b>🆕 New in the last 60 days</b>';
+ if(!a.length) return h+'<br>No new laws or court rulings on this in the last 60 days ('+where+'). Last checked '+fmtD(LASTCHECK)+'.</div>';
+ return h+a.map(function(n){return newsItem(n,false)}).join('')+'</div>';}
+function showNews(){var a=recent();var where=CUR.fed?'federal law':CUR.name;var h='<div class="card"><h2>New laws: '+where+'</h2><p style="margin:4px 0;font-size:14px">Changes in the last 60 days. Last checked '+fmtD(LASTCHECK)+'.</p>';
+ h+=a.length?a.map(function(n){return newsItem(n,true)}).join(''):'<p>No new laws or court rulings in the last 60 days for '+where+'.</p>';
+ var o=document.getElementById('out');o.innerHTML=h+'</div>';o.scrollIntoView({behavior:'smooth'});}
 function show(cat){
  var d=D[cat]; if(!d) return;
  [].forEach.call(document.querySelectorAll('.cat'),function(b){b.classList.toggle('active',b.getAttribute('data-cat')==cat)});
  var h='<div class="card"><h2>'+d.t+'</h2>';
  if(CUR.warn) h+='<div class="warn">'+CUR.warn+'</div>';
  if(CUR.abbr=='MD' && cat=='walk' && county.indexOf('Montgomery')>-1) h+='<div class="warn">Montgomery County may require you to give your true name when you are lawfully detained. If asked, give your real name.</div>';
+ h+=newsBox(cat);
  h+='<h3>Say this</h3><div class="say">'+d.say.map(function(s){return '<p>'+s+'</p>'}).join('')+'</div>';
  d.sections.forEach(function(s){h+='<h3>'+s[0]+'</h3>'+li(s[1]);});
  h+='<div class="row"><button class="btn" id="read">🔊 Read it to me</button><button class="btn alt" id="stop">Stop</button></div></div>';
@@ -360,6 +384,17 @@ terry:["Police can briefly hold you only if they reasonably suspect a crime. The
 silent:["You have the right to stay silent, but you must say it out loud. Just staying quiet may not protect you.","Miranda v. Arizona (1966); Salinas v. Texas (2013)",L.miranda],
 lawyer:["Say clearly: \"I want a lawyer.\" Questioning must stop. You get a free one if you can't afford one.","Miranda; Edwards v. Arizona (1981)",L.miranda],
 write:["Write down the officer's name, badge number, car number, agency and the time. Ask witnesses for their contact info. Photograph any injuries.","",""]
+};
+for(var _k in FEDSEC){FEDSEC[_k].fed=true;}
+var FEDR={
+'License and registration':["Police need a lawful reason to stop your car. Once stopped, they can ask for your license and registration.","Delaware v. Prouse (1979)",J('440/648')],
+'They want to search':["Without a warrant, police need your consent or probable cause to search your car. You can say no.","Schneckloth v. Bustamonte (1973)",J('412/218')],
+'Cannabis smell':["The U.S. Supreme Court hasn't decided whether smell alone is enough. Each state's courts decide that, so your state's rule above controls.","Fourth Amendment",""],
+'They ask for ID':["A state can make you give your name only if police reasonably suspect a crime AND a state law requires it.","Hiibel v. Nevada (2004)",L.hiibel],
+'Sobriety tests':["After a DUI arrest, police can require a breath test without a warrant, but need a warrant for a blood test.","Birchfield v. North Dakota (2016)",J('579/438')],
+'They tell you to stop recording':["Most federal appeals courts protect recording police doing their jobs in public, with reasonable limits. Don't interfere.","First Amendment; Glik v. Cunniffe (1st Cir. 2011)",""],
+'Detained or arrested':["Say out loud that you're staying silent and want a lawyer. Questioning must stop.","Miranda v. Arizona (1966); Salinas v. Texas (2013)",L.miranda],
+'Warrant':["A search warrant must be signed by a judge and describe the place and things to be searched.","Fourth Amendment; Groh v. Ramirez (2004)",J('540/551')]
 };
 var STATES={};
 
@@ -819,7 +854,10 @@ var shown={}, listening=false, sr=null, heardTxt='';
 function popUp(r){
  var key=r[1]; if(shown[key]&&Date.now()-shown[key]<30000) return; shown[key]=Date.now();
  var d=document.createElement('div'); d.className='pop';
- d.innerHTML='<b>'+r[1]+'</b><div class="say">'+r[3].map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'+r[4]+c(r[5],r[6]);
+ var rf=isFed([0,r[5],r[6]]), fr=FEDR[key], body;
+ if(CUR.fed||rf) body='<span class="tag">🇺🇸 Federal</span> '+r[4]+c(r[5],r[6]);
+ else body='<span class="tag">📍 '+CUR.name+'</span> '+r[4]+c(r[5],r[6])+(fr?'<div class="fedbox"><span class="tag">🇺🇸 Federal</span> '+fr[0]+c(fr[1],fr[2])+'</div>':'');
+ d.innerHTML='<b>'+r[1]+'</b><div class="say">'+r[3].map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'+body;
  var box=document.getElementById('pops'); box.insertBefore(d,box.firstChild);
  if(navigator.vibrate) navigator.vibrate(200);
 }
@@ -871,6 +909,7 @@ function useState(ab){
  renderAlways(CUR.always); complain(); shown={};
  if(curCat) _show(curCat);
 }
+document.getElementById('newsbtn').onclick=showNews;
 stsel.onchange=function(){useState(stsel.value); locEl.innerHTML='Showing <b>'+(CUR.fed?'federal rights for every state':CUR.name+' rules')+'</b>.';};
 function setLoc(state,cty){
  county=cty||"";
